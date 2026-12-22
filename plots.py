@@ -45,9 +45,9 @@ def summary(w, cov, test):
     fig = plt.figure(figsize=(FULL, 2.3))
     a, b, c = fig.add_axes([.052, .2, .25, .65]), fig.add_axes([.372, .2, .25, .65]), fig.add_axes([.735, .2, .255, .65])
     x = np.arange(4)
-    for days, color, (px, py) in ((252, BLUES[0], (.18, 26)), (1260, BLUES[1], (1.3, 59)), (2520, BLUES[3], (1.5, 86))):
+    for days, color, (px, py) in ((252, BLUES[0], (.3, 26)), (1260, BLUES[1], (1.12, 66)), (2520, BLUES[3], (1.5, 86))):
         a.plot(x, [cov[(cov.window == days) & (cov.h == h)].share.mean() * 100 for h in HOR], "-o", color=color, ms=4.6, mec="white", mew=.7)
-        a.text(px, py, YEARS[days], fontsize=7, ha="left")
+        a.text(px, py, YEARS[days].split()[0] + " yr", fontsize=7, ha="left")
     a.set_xticks(x, HOR)
     a.set_yticks([0, 50, 100])
     a.set_ylim(-3, 106)
