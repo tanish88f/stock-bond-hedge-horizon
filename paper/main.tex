@@ -6,7 +6,7 @@
 \title{How Far Ahead Can One Year of Data See?\\ The Horizon of the Stock--Bond Hedge Ratio in Six Markets}
 \author{Tanish Singh}
 \affiliation{Iowa State University\\[3pt]{\normalsize ORCID: \href{https://orcid.org/0009-0004-4755-6169}{0009-0004-4755-6169}\quad \href{mailto:tanish48@proton.me}{tanish48@proton.me}}}
-\date{Working paper, December 2026}
+\date{Working paper, version 2.1, December 2026}
 
 \begin{document}
 \maketitle
@@ -37,12 +37,33 @@ in some other cases, but there is no general reason for them to agree. This is t
 bonds most work concerns how the comovement changes over time \citep{ConnollyStiversSun2005,BaeleBekaertInghelbrecht2010,CampbellSunderamViceira2017} or how risk depends on
 the horizon of a long-term investor \citep{CampbellViceira2005}.
 
-This paper does two things. It works out when a window of daily data can support a statement about a longer horizon, and
-applies the rule to every quarter of six markets. It then tests whether the ratio depends on the horizon, with a null that keeps volatility clustering.
-The second result overturns an earlier version of this work, which used nulls without joint volatility clustering and reported an effect
-well above the noise. Section~\ref{sec:earlier} explains what went wrong.
+This paper asks two questions. When can a window of daily data support a statement about a longer horizon? And does the ratio
+in fact depend on the horizon?
+
+\paragraph{What is proved.}
+Proposition~\ref{prop:frontier} separates two cases. For a fixed horizon the estimate improves with more data. If the horizon grows in proportion to the
+window, the estimate never settles, however long the window is. Proposition~\ref{prop:rule} says what a simple reporting rule protects against.
+
+\paragraph{What the data show.}
+Fig.~\ref{fig:summary} gives the main results. One year of data supports a one-day ratio in most windows and a 20-day ratio in 18\% of them. The window
+that is long enough for 60 days averages over a ratio that has moved by more than the precision it buys. And the gap between the 20-day and the one-day ratio,
+positive in every market, is about as large as volatility clustering alone can produce.
+
+\paragraph{What this replaces.}
+An earlier version of this work reported a horizon effect well above the noise. Its nulls left out the days on which stocks and bonds are volatile together. Section~\ref{sec:earlier} explains what
+went wrong.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/summary.pdf}
+\caption{The main results. (a) Share of rolling windows that can support a statement about each horizon, by window length, averaged over markets with enough data. (b)
+The one-day hedge ratio of U.S.\ stocks to Treasury bonds in one-year windows, with a band of two standard errors each way. (c) The 20-day minus the one-day ratio over the full samples (orange),
+the central 95\% of its distribution when there is no effect and volatility clusters (grey), and the $p$-value adjusted for three horizons.}
+\label{fig:summary}
+\end{figure*}
 
 \section{The hedge ratio at horizon \texorpdfstring{$h$}{h}}\label{sec:object}
+
+\subsection{Definition}
 
 Let $r_t=(e_t,b_t)$ be demeaned daily returns on stocks and bonds, stationary with autocovariances
 $\Gamma(\ell)=\E[r_tr_{t-\ell}^\top]$. Expanding the variance of an $h$-day sum gives
@@ -60,7 +81,8 @@ covariance and the bond variance grow at the same rate with the horizon. Seriall
 The estimator replaces $\Gamma(\ell)$ with sample autocovariances from a window of $W$ days. This is the long-run covariance estimator of
 \citet{NeweyWest1987} with one difference. There the bandwidth is chosen for accuracy. Here it is the horizon, and the question fixes it.
 
-\begin{proposition}[What a window identifies]\label{prop:frontier}
+\subsection{What a window identifies}
+\begin{proposition}[Fixed and growing horizons]\label{prop:frontier}
 Suppose $r_t$ is a stationary linear process with i.i.d.\ innovations, finite eighth moments and summable coefficients, and
 $(\Sigma_h)_{bb}>0$.
 \begin{enumerate}[nosep,label=(\alph*)]
@@ -79,7 +101,8 @@ The limit of $\hat\beta_h$ is the ratio of two of its entries, which is not cons
 
 The scale that matters is the number of non-overlapping $h$-day blocks, $W/h$. One year holds 12 blocks of 20 days, four of 60 and two of 126.
 
-\paragraph{A reporting rule.} I call the window \emph{able to support} horizon $h$ when it holds at least 10 blocks and twice the bootstrap standard error
+\subsection{A reporting rule}
+I call the window \emph{able to support} horizon $h$ when it holds at least 10 blocks and twice the bootstrap standard error
 of $\hat\beta_h$ is at most $g^*=0.75$. The limit of $0.75$ is wide. It is close to the full-sample size of the United States one-day ratio, $0.82$. Standard errors come from a moving-block bootstrap with 21-day blocks \citep{Kunsch1989}.
 
 \begin{proposition}[What the rule protects against]\label{prop:rule}
@@ -113,7 +136,7 @@ One year supports the one-day ratio most of the time in five markets, and 20 day
 support 20 days in most windows outside Japan and Canada. For 126 days ten years are often not enough. Simulated data with
 clustered volatility and heavy tails show that the two-standard-error band is close to its nominal coverage, from 89.5\% to 95.5\% over these windows and horizons.
 
-Longer windows bring a different problem. Table~\ref{tab:drift} and Figure~\ref{fig:rolling} show how much the one-day ratio itself moves. In the United States it was
+Longer windows bring a different problem. Table~\ref{tab:drift} and Fig.~\ref{fig:rolling} show how much the one-day ratio itself moves. In the United States it was
 $-2.4$ in the year to December 2020 and $+0.4$ in the year to December 2022. Within a typical five-year span it moves by $1.8$. So the window that is long enough to estimate the
 60-day ratio averages over values that differ by more than the precision it was lengthened to achieve. No choice of window avoids both problems.
 
@@ -123,8 +146,8 @@ $-2.4$ in the year to December 2020 and $+0.4$ in the year to December 2022. Wit
 \end{table}
 
 \begin{figure*}[t]\centering
-\includegraphics[width=0.94\textwidth]{rolling.pdf}
-\caption{United States, one-year windows. Bands are two bootstrap standard errors each way.}\label{fig:rolling}
+\includegraphics[width=\textwidth]{figs/rolling.pdf}
+\caption{One-day hedge ratios from one-year windows in six markets. Bands are two bootstrap standard errors each way.}\label{fig:rolling}
 \end{figure*}
 
 \section{Does the ratio depend on the horizon?}\label{sec:test}
@@ -150,13 +173,7 @@ sign test is not strong: it finds a 20-day gap of $0.45$ in 45\% of samples of t
 \input{tables/test}
 \end{table*}
 
-\begin{figure*}[t]\centering
-\includegraphics[width=0.94\textwidth]{summary.pdf}
-\caption{Left: share of windows that can support each horizon, averaged over markets with enough data. Right: the 20-day gap (orange) with the central 95\% of its null distribution
-(grey) and the family-wise $p$-value.}\label{fig:summary}
-\end{figure*}
-
-Table~\ref{tab:test} and the right panel of Figure~\ref{fig:summary} give the result. With the Gaussian null the effect is significant at 5\% in the United States, the United Kingdom and Canada. With clustering kept it is significant in none of the six
+Table~\ref{tab:test} and Fig.~\ref{fig:summary}(c) give the result. With the Gaussian null the effect is significant at 5\% in the United States, the United Kingdom and Canada. With clustering kept it is significant in none of the six
 markets. In the United States the 20-day gap alone has $p=0.025$, and $0.053$ after allowing for three horizons. It is of similar size in both halves of that sample ($0.54$ and $0.32$),
 and the second half alone is far from significant ($p=0.35$).
 
@@ -174,10 +191,10 @@ three shifted, reshuffled or simulated the two series separately. Those days are
 pass here with the Gaussian null and fail with the sign null, so the missing feature is enough to explain the earlier result. A second battery passed in all six markets, but in every one the
 smallest $p$-value came from a statistic that measures how much the stock--bond correlation varies from year to year. That variation is real and well known. It is not about the horizon.
 
-\section{Advice}
+\section{Advice and limits}
 
 \begin{enumerate}[nosep]
-\item Report the one-day ratio with an error band. With one year of data the band is typically between $\pm0.35$ and $\pm0.55$, and wider in Japan.
+\item Report the one-day ratio with an error band. With one year of data the band is typically between $\pm0.34$ and $\pm0.53$, and $\pm0.86$ in Japan.
 \item Do not present a 60-day or 126-day ratio from a year of data as an estimate. It rests on four blocks, or two.
 \item If a longer horizon matters, use a longer window and show how far the ratio moved inside it.
 \item Test horizon effects with a null that keeps volatility clustering. The sign test needs one extra line of code.
@@ -188,9 +205,10 @@ horizons, so standard errors at 60 and 126 days may be too small, and the shares
 stronger than equal ratios at all horizons. Closing prices of thinly traded bond funds can be stale, which creates lead--lag patterns of its own. Prices come from a single vendor. The sign test was chosen after
 the earlier results, on the same data, so it is a correction and not a pre-registered test. Nothing here tests whether a horizon-matched hedge performs better.
 
-\section*{Reproducibility}
+\section*{Data and code}
 Code, saved results and the scripts that rebuild each table and figure are at
-\url{https://github.com/tanish88f/stock-bond-hedge-horizon}. Prices are not redistributed. A script downloads them.
+\href{https://github.com/tanish88f/stock-bond-hedge-horizon}{github.com/tanish88f/stock-bond-hedge-horizon} and archived at
+\href{https://doi.org/10.6084/m9.figshare.35468983}{doi.org/10.6084/m9.figshare.35468983}. Prices come from Yahoo Finance and are not redistributed. A script downloads them.
 
 \section*{Use of AI tools}
 The author used AI tools under their direction in conducting the research and preparing this manuscript. The author takes

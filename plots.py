@@ -2,28 +2,17 @@
 import json
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from figstyle import BLUE, BLUES, FULL, INK, LIGHT, ORANGE, clean, dot, panel, plt, save
+from figstyle import rows as names
+
 ROOT = Path(__file__).resolve().parent
-RES, FIG, TAB = ROOT / "results", ROOT / "figures", ROOT / "paper" / "tables"
-INK, MUTED, GRID, BLUE, ORANGE, GREY = "#191919", "#666666", "#e6e6e6", "#257de0", "#f47230", "#b9b9b9"
+RES, FIG, TAB = ROOT / "results", ROOT / "paper" / "figs", ROOT / "paper" / "tables"
 MARKETS = ["US", "UK", "Germany", "Canada", "Australia", "Japan"]
 HOR = [1, 20, 60, 126]
 YEARS = {252: "1 year", 504: "2 years", 1260: "5 years", 2520: "10 years"}
-
-
-def style(ax, grid="y"):
-    ax.set_axisbelow(True)
-    ax.grid(axis=grid, color=GRID, lw=0.8)
-    for side in ("top", "right", "left"):
-        ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color(GRID)
-    ax.tick_params(length=0, colors=MUTED, labelsize=9.5)
 
 
 def drift(w):
@@ -40,60 +29,67 @@ def drift(w):
     return d
 
 
-def summary(cov, test):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10.6, 4.1), gridspec_kw={"width_ratios": [1, 1.1]})
-    x = np.arange(4)
-    ends = {}
-    for w, c in ((252, "#a9cdf6"), (1260, "#6ba7ee"), (2520, "#257de0")):
-        y = [cov[(cov.window == w) & (cov.h == h)].share.mean() * 100 for h in HOR]
-        a.plot(x, y, "-o", color=c, lw=2, ms=7, mec="white", mew=1.2)
-        ends[w] = y
-    for w, (px, py) in {252: (0.12, 38), 1260: (1.17, 64), 2520: (1.68, 78)}.items():
-        a.text(px, py, YEARS[w], fontsize=9.5)
-    a.set_xticks(x, ["1 day", "20 days", "60 days", "126 days"])
-    a.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
-    a.set_ylim(-3, 106)
-    a.set_xlabel("holding period of the hedge", fontsize=9.5, color=MUTED)
-    a.set_title("Windows that support a hedge ratio, by window length", loc="left", fontsize=11, pad=10)
-    style(a)
+def ratio(ax, w, market, h, color):
+    """One-year hedge ratios with a band of two standard errors each way."""
+    d = w[(w.market == market) & (w.window == 252) & (w.h == h)].sort_values("end")
+    t = pd.to_datetime(d.end)
+    ax.fill_between(t, d.beta - 2 * d.se, d.beta + 2 * d.se, color=color, alpha=.2, lw=0)
+    ax.plot(t, d.beta, color=color, lw=1.2)
+    ax.axhline(0, color=INK, lw=.8)
+    ax.xaxis.set_major_locator(plt.matplotlib.dates.YearLocator(10))
+    ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%Y"))
+    clean(ax)
 
-    t = test[(test["sample"] == "full") & (test.h == 20)].set_index("market")
+
+def summary(w, cov, test):
+    fig = plt.figure(figsize=(FULL, 2.3))
+    a, b, c = fig.add_axes([.052, .2, .25, .65]), fig.add_axes([.372, .2, .25, .65]), fig.add_axes([.735, .2, .255, .65])
+    x = np.arange(4)
+    for days, color, (px, py) in ((252, BLUES[0], (.18, 26)), (1260, BLUES[1], (1.3, 59)), (2520, BLUES[3], (1.5, 86))):
+        a.plot(x, [cov[(cov.window == days) & (cov.h == h)].share.mean() * 100 for h in HOR], "-o", color=color, ms=4.6, mec="white", mew=.7)
+        a.text(px, py, YEARS[days], fontsize=7, ha="left")
+    a.set_xticks(x, HOR)
+    a.set_yticks([0, 50, 100])
+    a.set_ylim(-3, 106)
+    a.set_xlabel("holding period of the hedge (days)")
+    a.set_ylabel("windows that suffice (%)", labelpad=1)
+    clean(a)
+    panel(a, "a", "How much data it takes")
+
+    ratio(b, w, "US", 1, BLUE)
+    b.set_ylim(-3.4, 1.8)
+    b.set_ylabel("one-day hedge ratio", labelpad=1)
+    b.set_xlabel("end of the one-year window")
+    panel(b, "b", "The ratio itself moves (U.S.)")
+
+    t = test[(test["sample"] == "full") & (test.h == 20)].set_index("market").loc[MARKETS]
     y = np.arange(len(MARKETS))[::-1]
-    for yi, m in zip(y, MARKETS):
-        r = t.loc[m]
-        b.plot([-1.96 * r.sd_wild, 1.96 * r.sd_wild], [yi, yi], color=GREY, lw=9, solid_capstyle="butt")
-        b.plot(r.gap, yi, "o", color=ORANGE, ms=9, mec="white", mew=1.4)
-        b.text(1.0, yi, f"p = {r.family_wild:.2f}", va="center", fontsize=9.5)
-    b.axvline(0, color=MUTED, lw=1)
-    b.set_yticks(y, MARKETS)
-    b.tick_params(axis="y")
-    b.set_xlim(-0.95, 1.3)
-    b.set_xticks([-0.8, -0.4, 0, 0.4, 0.8])
-    b.set_xlabel("20-day minus 1-day hedge ratio. Grey: 95% range if there is no effect", fontsize=9.5, color=MUTED)
-    b.set_title("The horizon effect against its noise", loc="left", fontsize=11, pad=10)
-    style(b, "x")
-    b.tick_params(axis="y", colors=INK)
-    fig.tight_layout(w_pad=2.5)
-    FIG.mkdir(exist_ok=True)
-    fig.savefig(FIG / "summary.png", dpi=170, facecolor="white")
-    fig.savefig(ROOT / "paper" / "summary.pdf", metadata={"CreationDate": None})
+    c.hlines(y, -1.96 * t.sd_wild, 1.96 * t.sd_wild, color=LIGHT, lw=7)
+    c.axvline(0, color=INK, lw=.8)
+    dot(c, t.gap, y, ORANGE)
+    for yi, p in zip(y, t.family_wild):
+        c.text(1.36, yi, f"{p:.3f}" if p < .1 else f"{p:.2f}", va="center", ha="right", fontsize=7)
+    c.text(1.36, 5.62, "p", ha="right", fontsize=7, style="italic")
+    names(c, MARKETS, y)
+    c.set_xlim(-.95, 1.36)
+    c.set_ylim(-.6, 5.9)
+    c.set_xticks([-.8, 0, .8])
+    c.set_xlabel("20-day minus 1-day hedge ratio")
+    clean(c, "x")
+    panel(c, "c", "Horizon effect against its noise", x=-.36)
+    save(fig, "summary", FIG, ROOT / "figures/summary.png")
 
 
 def rolling(w):
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.7), sharey=True)
-    for ax, h, c in zip(axes, (1, 20), (BLUE, ORANGE)):
-        d = w[(w.market == "US") & (w.window == 252) & (w.h == h)].sort_values("end")
-        t = pd.to_datetime(d.end)
-        ax.fill_between(t, d.beta - 2 * d.se, d.beta + 2 * d.se, color=c, alpha=0.18, lw=0)
-        ax.plot(t, d.beta, color=c, lw=1.6)
-        ax.axhline(0, color=MUTED, lw=0.8)
-        ax.set_title(f"{h}-day hedge ratio" if h > 1 else "1-day hedge ratio", loc="left", fontsize=9.5)
-        ax.set_ylim(-4.5, 3)
-        style(ax)
-        ax.tick_params(labelsize=8.5)
-    fig.tight_layout()
-    fig.savefig(ROOT / "paper" / "rolling.pdf", metadata={"CreationDate": None})
-    fig.savefig(FIG / "rolling.png", dpi=150)
+    fig, axes = plt.subplots(2, 3, figsize=(FULL, 2.75), sharex=True, sharey=True)
+    fig.subplots_adjust(.052, .09, .99, .93, wspace=.09, hspace=.33)
+    for ax, m in zip(axes.flat, MARKETS):
+        ratio(ax, w, m, 1, BLUE)
+        ax.set_title(m, loc="left", pad=3, fontsize=7.5, color=INK)
+        ax.set_ylim(-3.6, 2.6)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("hedge ratio", labelpad=1)
+    save(fig, "rolling", FIG, ROOT / "figures/rolling.png")
 
 
 def write(name, lines):
@@ -102,7 +98,7 @@ def write(name, lines):
 
 
 def tables(cov, test, d, sim):
-    rows = [r"\begin{tabular}{llcccccc}\toprule", "Window & Horizon & " + " & ".join(MARKETS) + r"\\\midrule"]
+    rows = [r"\begin{tabular}{@{}lrrrrrrr@{}}\toprule", "Window & $h$ & US & UK & Ger. & Can. & Aus. & Jap." + r"\\\midrule"]
     for w, name in YEARS.items():
         for k, h in enumerate(HOR[:3] if w < 1260 else HOR):
             v = cov[(cov.window == w) & (cov.h == h)].set_index("market").share
@@ -128,18 +124,17 @@ def tables(cov, test, d, sim):
         rows.append(f"{k[0].upper() + k[1:]} & {100 * v['wild']:.1f}" + r"\% & " + f"{100 * v['gaussian']:.1f}" + r"\%\\")
     write("size.tex", rows + [r"\bottomrule\end{tabular}"])
 
-    rows = [r"\begin{tabular}{lccc}\toprule", r"Market & Lowest & Highest & Typical range within 5 years\\\midrule"]
+    rows = [r"\begin{tabular}{lccc}\toprule", r"Market & Lowest & Highest & Range in 5 years\\\midrule"]
     rows += [f"{r.market} & ${r.lowest:.2f}$ & ${r.highest:.2f}$ & {r.median_range_in_5_years:.2f}" + r"\\"
              for r in d.itertuples()]
     write("drift.tex", rows + [r"\bottomrule\end{tabular}"])
 
 
 def main():
-    plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "pdf.fonttype": 42})
     w = pd.read_csv(RES / "windows.csv")
     cov, test = pd.read_csv(RES / "coverage_by_horizon.csv"), pd.read_csv(RES / "horizon_test.csv")
     d = drift(w)
-    summary(cov, test)
+    summary(w, cov, test)
     rolling(w)
     sim = json.loads((RES / "simulation.json").read_text(encoding="utf-8"))
     if "test" in sim:

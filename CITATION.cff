@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the paper and the software release."
 title: "How Far Ahead Can One Year of Data See? The Horizon of the Stock-Bond Hedge Ratio in Six Markets"
 type: software
-version: "2.0"
+version: "2.1"
 authors:
   - given-names: "Tanish"
     family-names: "Singh"

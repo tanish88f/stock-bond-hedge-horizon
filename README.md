@@ -5,11 +5,12 @@ asks how much data it takes to say anything about a longer horizon, and whether 
 the horizon. In six markets, one year of data almost never supports a horizon beyond a day, and the apparent
 change is within the noise once volatility clustering is allowed for.
 
-![Left: share of data windows that can support a hedge ratio, falling from 82% at one day to zero at 60 days with one year of data. Right: the 20-day minus one-day hedge ratio in six markets, against the range expected if there is no effect. No market is significant after adjustment.](figures/summary.png)
+![Three panels. a: share of data windows that can support a hedge ratio, falling from 82% at one day to zero at 60 days with one year of data. b: the one-day U.S. hedge ratio in one-year windows, moving between −2.4 and +0.5. c: the 20-day minus the one-day ratio in six markets against the range expected if there is no effect. No market is significant after adjustment.](figures/summary.png)
 
-**Left:** a window supports a horizon when it holds at least ten blocks of that length and pins the ratio down
-to within 0.75. **Right:** the 20-day ratio is above the one-day ratio in every market, but each gap is about
-as large as noise alone can produce. The p-values allow for testing three horizons.
+**a:** a window supports a horizon when it holds at least ten blocks of that length and pins the ratio down
+to within 0.75. **b:** the ratio itself moves, so longer windows bring their own error. **c:** the 20-day ratio is
+above the one-day ratio in every market, but each gap is about as large as noise alone can produce. The p-values
+allow for testing three horizons.
 
 The paper is [paper/main.pdf](paper/main.pdf). It has not been peer reviewed.
 
