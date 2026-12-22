@@ -19,3 +19,15 @@ keywords:
 abstract: >-
   Code, saved results and paper on how much daily data is needed to estimate a stock-bond hedge ratio at
   longer horizons, and whether the ratio depends on the horizon once volatility clustering is allowed for.
+doi: "10.6084/m9.figshare.35468983"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "How Far Ahead Can One Year of Data See? The Horizon of the Stock-Bond Hedge Ratio in Six Markets"
+  authors:
+    - given-names: "Tanish"
+      family-names: "Singh"
+      orcid: "https://orcid.org/0009-0004-4755-6169"
+  year: 2026
+  journal: "Figshare preprint"
+  doi: "10.6084/m9.figshare.35468980"
