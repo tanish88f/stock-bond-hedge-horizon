@@ -1,0 +1,53 @@
+{
+  "test": {
+    "days": 2500,
+    "simulations": 400,
+    "rejection_rate_at_5_percent": {
+      "no effect, no clustering": {
+        "wild": 0.0625,
+        "gaussian": 0.0425
+      },
+      "no effect, clustering": {
+        "wild": 0.0525,
+        "gaussian": 0.1375
+      },
+      "20-day gap 0.45, clustering": {
+        "wild": 0.4525,
+        "gaussian": 0.6775
+      },
+      "20-day gap 0.90, clustering": {
+        "wild": 0.9175,
+        "gaussian": 0.99
+      }
+    }
+  },
+  "band": {
+    "simulations": 400,
+    "coverage_of_two_se_band": {
+      "252": {
+        "1": 0.9,
+        "20": 0.945,
+        "60": 0.955,
+        "126": 0.955
+      },
+      "504": {
+        "1": 0.9075,
+        "20": 0.915,
+        "60": 0.93,
+        "126": 0.9475
+      },
+      "1260": {
+        "1": 0.9225,
+        "20": 0.945,
+        "60": 0.93,
+        "126": 0.9325
+      },
+      "2520": {
+        "1": 0.95,
+        "20": 0.935,
+        "60": 0.895,
+        "126": 0.915
+      }
+    }
+  }
+}

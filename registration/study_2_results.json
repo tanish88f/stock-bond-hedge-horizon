@@ -1,0 +1,2423 @@
+{
+ "greens": [
+  "Canada",
+  "UK",
+  "US"
+ ],
+ "markets": {
+  "Australia": {
+   "battery_a": {
+    "nulls": {
+     "cbb": {
+      "familywise_max_p": 0.0526,
+      "monte_carlo_se": 0.0022323359962156237,
+      "p_each": [
+       0.1199,
+       0.0165,
+       0.0662
+      ],
+      "real": [
+       0.14083931543197215,
+       0.7442346039634142,
+       0.22300857556753695
+      ],
+      "reps": 9999
+     },
+     "matched": {
+      "familywise_max_p": 0.0399,
+      "monte_carlo_se": 0.001957242703396796,
+      "p_each": [
+       0.137,
+       0.0119,
+       0.0358
+      ],
+      "real": [
+       0.14083931543197215,
+       0.7442346039634142,
+       0.22300857556753695
+      ],
+      "reps": 9999
+     },
+     "permR": {
+      "familywise_max_p": 0.042,
+      "monte_carlo_se": 0.0020058913230780974,
+      "p_each": [
+       0.0942,
+       0.012,
+       0.0866
+      ],
+      "real": [
+       0.14083931543197215,
+       0.7442346039634142,
+       0.22300857556753695
+      ],
+      "reps": 9999
+     },
+     "phase": {
+      "familywise_max_p": 0.0389,
+      "monte_carlo_se": 0.0019335663939984062,
+      "p_each": [
+       0.127,
+       0.0136,
+       0.1126
+      ],
+      "real": [
+       0.14083931543197215,
+       0.7442346039634142,
+       0.22300857556753695
+      ],
+      "reps": 9999
+     }
+    },
+    "rule": "matched p<0.05 and at least two model-free p<0.05",
+    "statistics": [
+     "slow_cross_lag_mass",
+     "annual_block_corr_amplitude",
+     "beta60_minus_beta1"
+    ],
+    "status": "PASS",
+    "weekly_rows": 724
+   },
+   "battery_b": {
+    "components": [
+     "delta_beta_20",
+     "delta_beta_60",
+     "delta_beta_126",
+     "slope",
+     "curvature"
+    ],
+    "matched_construction": "spectral synthesis, lag cap 252 (AMENDMENT_01)",
+    "nulls": {
+     "cbb": {
+      "family_statistic": 1.7600926561959487,
+      "familywise_p": 0.2298,
+      "mc_se_at_fam_p": 0.004207041240587023,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.3,
+        "real": 0.23176512105123714,
+        "std_dev_from_null": 0.9939421350852176
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.4117,
+        "real": 0.3257309069532631,
+        "std_dev_from_null": 0.7884624689824153
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0827,
+        "real": 0.3123288962770362,
+        "std_dev_from_null": 1.7600926561959487
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.4701,
+        "real": 0.20314734108953109,
+        "std_dev_from_null": 0.6946284462553322
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.9688,
+        "real": 0.013402010676226928,
+        "std_dev_from_null": 0.03978874212063528
+       }
+      }
+     },
+     "matched": {
+      "family_statistic": 1.7651299756079029,
+      "familywise_p": 0.2416,
+      "mc_se_at_fam_p": 0.0060535847231206735,
+      "per_component": {
+       "curvature": {
+        "n_draws": 4999,
+        "p": 0.3042,
+        "real": 0.23176512105123714,
+        "std_dev_from_null": 1.026180685613366
+       },
+       "delta_beta_126": {
+        "n_draws": 4999,
+        "p": 0.2876,
+        "real": 0.3257309069532631,
+        "std_dev_from_null": 1.0132320067377238
+       },
+       "delta_beta_20": {
+        "n_draws": 4999,
+        "p": 0.0754,
+        "real": 0.3123288962770362,
+        "std_dev_from_null": 1.7651299756079029
+       },
+       "delta_beta_60": {
+        "n_draws": 4999,
+        "p": 0.4262,
+        "real": 0.20314734108953109,
+        "std_dev_from_null": 0.7702190071791073
+       },
+       "slope": {
+        "n_draws": 4999,
+        "p": 0.956,
+        "real": 0.013402010676226928,
+        "std_dev_from_null": 0.019497806568910644
+       }
+      }
+     },
+     "permR": {
+      "family_statistic": 1.8334279904136697,
+      "familywise_p": 0.2169,
+      "mc_se_at_fam_p": 0.004121339466726807,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.2866,
+        "real": 0.23176512105123714,
+        "std_dev_from_null": 1.0132299498305881
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.1499,
+        "real": 0.3257309069532631,
+        "std_dev_from_null": 1.3311349448218337
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.062,
+        "real": 0.3123288962770362,
+        "std_dev_from_null": 1.8334279904136697
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.4015,
+        "real": 0.20314734108953109,
+        "std_dev_from_null": 0.8448384436404293
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.9596,
+        "real": 0.013402010676226928,
+        "std_dev_from_null": 0.003313885353448651
+       }
+      }
+     },
+     "phase": {
+      "family_statistic": 1.8284154799054886,
+      "familywise_p": 0.2282,
+      "mc_se_at_fam_p": 0.004196722054175139,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.2916,
+        "real": 0.23176512105123714,
+        "std_dev_from_null": 1.0645457421150137
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.1875,
+        "real": 0.3257309069532631,
+        "std_dev_from_null": 1.3336166162050862
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0692,
+        "real": 0.3123288962770362,
+        "std_dev_from_null": 1.8284154799054886
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.3907,
+        "real": 0.20314734108953109,
+        "std_dev_from_null": 0.872349098698022
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.9528,
+        "real": 0.013402010676226928,
+        "std_dev_from_null": 0.06483880234710553
+       }
+      }
+     }
+    },
+    "real": {
+     "curvature": 0.23176512105123714,
+     "delta_beta_126": 0.3257309069532631,
+     "delta_beta_20": 0.3123288962770362,
+     "delta_beta_60": 0.20314734108953109,
+     "slope": 0.013402010676226928
+    },
+    "reps": {
+     "cbb": 9999,
+     "matched": 4999,
+     "permR": 9999,
+     "phase": 9999
+    },
+    "rows": 3620,
+    "rule": "matched-Gamma p<0.05 and at least two model-free p<0.05",
+    "status": "FAIL"
+   },
+   "cross_vendor": {
+    "detail": {
+     "equity": {
+      "second_vendor": "MISSING"
+     },
+     "rate": {
+      "second_vendor": "MISSING"
+     }
+    },
+    "status": "BLOCKED"
+   },
+   "full_sample_bands": {
+    "1": {
+     "beta": 0.001575887011250724,
+     "hi": 0.19990537757630963,
+     "lo": -0.2092819657827126,
+     "se": 0.10715320884489374
+    },
+    "126": {
+     "beta": 0.32730679396451384,
+     "hi": 1.2466869282397055,
+     "lo": -0.6906701999987942,
+     "se": 0.48520996736336286
+    },
+    "20": {
+     "beta": 0.3139047832882869,
+     "hi": 0.7879219720768402,
+     "lo": -0.11916198778911621,
+     "se": 0.2311305750068184
+    },
+    "60": {
+     "beta": 0.2047232281007818,
+     "hi": 0.9685136126641117,
+     "lo": -0.38125797800914557,
+     "se": 0.34068469161808024
+    }
+   },
+   "identification": {
+    "coverage": 1.0,
+    "robustness_point_only": {
+     "126": {
+      "beta_1": 1.685156740455008,
+      "beta_126": 1.2282190995214837,
+      "beta_20": 2.6207791892773855,
+      "beta_60": 1.4961396242565501
+     },
+     "504": {
+      "beta_1": 0.601588453563475,
+      "beta_126": 0.8682919735787397,
+      "beta_20": 0.5300308447037397,
+      "beta_60": 0.385448599883775
+     }
+    },
+    "rows": {
+     "1": {
+      "W": 252,
+      "beta_hat": 1.1852178488016554,
+      "ci_high": 1.8210977265785315,
+      "ci_low": 0.3025560658505803,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 1,
+      "mdg": 0.7851173930965377,
+      "n_eff": 252.0,
+      "se": 0.39255869654826886,
+      "se_ratio_to_h1": 1.0,
+      "verdict_bearing": false
+     },
+     "126": {
+      "W": 252,
+      "beta_hat": 0.7637665577494244,
+      "ci_high": 4.955748179675758,
+      "ci_low": -0.9464329701810428,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 126,
+      "mdg": 2.9783991853910963,
+      "n_eff": 2.0,
+      "se": 1.4891995926955481,
+      "se_ratio_to_h1": 3.793571778666319,
+      "verdict_bearing": false
+     },
+     "20": {
+      "W": 252,
+      "beta_hat": 2.046832481688773,
+      "ci_high": 3.353149105447816,
+      "ci_low": 0.515038075227151,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 20,
+      "mdg": 1.446522519793626,
+      "n_eff": 12.6,
+      "se": 0.723261259896813,
+      "se_ratio_to_h1": 1.8424283202903928,
+      "verdict_bearing": false
+     },
+     "60": {
+      "W": 252,
+      "beta_hat": 1.0899208508622853,
+      "ci_high": 4.08567342980798,
+      "ci_low": -0.166296390123872,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 60,
+      "mdg": 2.2072066048755796,
+      "n_eff": 4.2,
+      "se": 1.1036033024377898,
+      "se_ratio_to_h1": 2.811307741088577,
+      "verdict_bearing": false
+     }
+    },
+    "verdict_bearing_horizons": [],
+    "window": 252
+   },
+   "qc_anomaly_flags": {
+    "equity_anomaly_flags": 4,
+    "rate_anomaly_flags": 3
+   },
+   "selection": {
+    "composite_rate": false,
+    "end": "2026-07-03",
+    "equity": "STW.AX",
+    "rate": "IGB.AX",
+    "rows": 3620,
+    "start": "2012-03-14",
+    "status": "SELECTED"
+   },
+   "sign_convention": {
+    "macro_convention": "NOT AVAILABLE",
+    "tradable_beta1_sign": 1,
+    "tradable_corr_ER": 0.00059
+   },
+   "verdict": "YELLOW"
+  },
+  "Canada": {
+   "battery_a": {
+    "nulls": {
+     "cbb": {
+      "familywise_max_p": 0.0046,
+      "monte_carlo_se": 0.0006766712643521964,
+      "p_each": [
+       0.2039,
+       0.0008,
+       0.1967
+      ],
+      "real": [
+       0.10688210156615403,
+       0.9138779044700548,
+       0.10527141386004396
+      ],
+      "reps": 9999
+     },
+     "matched": {
+      "familywise_max_p": 0.0024,
+      "monte_carlo_se": 0.0004893097178679368,
+      "p_each": [
+       0.226,
+       0.0003,
+       0.2273
+      ],
+      "real": [
+       0.10688210156615403,
+       0.9138779044700548,
+       0.10527141386004396
+      ],
+      "reps": 9999
+     },
+     "permR": {
+      "familywise_max_p": 0.0048,
+      "monte_carlo_se": 0.0006911555541265655,
+      "p_each": [
+       0.155,
+       0.0001,
+       0.1423
+      ],
+      "real": [
+       0.10688210156615403,
+       0.9138779044700548,
+       0.10527141386004396
+      ],
+      "reps": 9999
+     },
+     "phase": {
+      "familywise_max_p": 0.0016,
+      "monte_carlo_se": 0.0003996798718974975,
+      "p_each": [
+       0.1523,
+       0.0003,
+       0.1448
+      ],
+      "real": [
+       0.10688210156615403,
+       0.9138779044700548,
+       0.10527141386004396
+      ],
+      "reps": 9999
+     }
+    },
+    "rule": "matched p<0.05 and at least two model-free p<0.05",
+    "statistics": [
+     "slow_cross_lag_mass",
+     "annual_block_corr_amplitude",
+     "beta60_minus_beta1"
+    ],
+    "status": "PASS",
+    "weekly_rows": 986
+   },
+   "battery_b": {
+    "components": [
+     "delta_beta_20",
+     "delta_beta_60",
+     "delta_beta_126",
+     "slope",
+     "curvature"
+    ],
+    "matched_construction": "spectral synthesis, lag cap 252 (AMENDMENT_01)",
+    "nulls": {
+     "cbb": {
+      "family_statistic": 3.189027248570096,
+      "familywise_p": 0.0133,
+      "mc_se_at_fam_p": 0.0011455614344067278,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.6017,
+        "real": 0.10964145005987451,
+        "std_dev_from_null": 0.4833194240027388
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.8036,
+        "real": 0.09916611611670517,
+        "std_dev_from_null": 0.2570565968765747
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0033,
+        "real": 0.49869256942928836,
+        "std_dev_from_null": 3.189027248570096
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.3664,
+        "real": 0.2441086177430595,
+        "std_dev_from_null": 0.8910556809422766
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.2393,
+        "real": -0.3995264533125832,
+        "std_dev_from_null": 1.117333814199379
+       }
+      }
+     },
+     "matched": {
+      "family_statistic": 3.7549045392563976,
+      "familywise_p": 0.001,
+      "mc_se_at_fam_p": 0.0004469899327725402,
+      "per_component": {
+       "curvature": {
+        "n_draws": 4999,
+        "p": 0.5916,
+        "real": 0.10964145005987451,
+        "std_dev_from_null": 0.5725264439496212
+       },
+       "delta_beta_126": {
+        "n_draws": 4999,
+        "p": 0.8194,
+        "real": 0.09916611611670517,
+        "std_dev_from_null": 0.468049688330404
+       },
+       "delta_beta_20": {
+        "n_draws": 4999,
+        "p": 0.0024,
+        "real": 0.49869256942928836,
+        "std_dev_from_null": 3.7549045392563976
+       },
+       "delta_beta_60": {
+        "n_draws": 4999,
+        "p": 0.4102,
+        "real": 0.2441086177430595,
+        "std_dev_from_null": 1.1597106115583913
+       },
+       "slope": {
+        "n_draws": 4999,
+        "p": 0.26,
+        "real": -0.3995264533125832,
+        "std_dev_from_null": 1.0333982104462087
+       }
+      }
+     },
+     "permR": {
+      "family_statistic": 3.059047633224943,
+      "familywise_p": 0.0057,
+      "mc_se_at_fam_p": 0.0007528286657666537,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.58,
+        "real": 0.10964145005987451,
+        "std_dev_from_null": 0.5148656795761556
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.8234,
+        "real": 0.09916611611670517,
+        "std_dev_from_null": 0.13071742666162858
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0015,
+        "real": 0.49869256942928836,
+        "std_dev_from_null": 3.059047633224943
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.4167,
+        "real": 0.2441086177430595,
+        "std_dev_from_null": 0.7149107145178126
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.2777,
+        "real": -0.3995264533125832,
+        "std_dev_from_null": 1.0842257029958957
+       }
+      }
+     },
+     "phase": {
+      "family_statistic": 3.1381204349131355,
+      "familywise_p": 0.0053,
+      "mc_se_at_fam_p": 0.0007260791967822794,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.6067,
+        "real": 0.10964145005987451,
+        "std_dev_from_null": 0.5288421647033843
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.8364,
+        "real": 0.09916611611670517,
+        "std_dev_from_null": 0.22513873112625188
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.002,
+        "real": 0.49869256942928836,
+        "std_dev_from_null": 3.1381204349131355
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.4448,
+        "real": 0.2441086177430595,
+        "std_dev_from_null": 0.7984739973180695
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.3153,
+        "real": -0.3995264533125832,
+        "std_dev_from_null": 1.0006523929146136
+       }
+      }
+     }
+    },
+    "real": {
+     "curvature": 0.10964145005987451,
+     "delta_beta_126": 0.09916611611670517,
+     "delta_beta_20": 0.49869256942928836,
+     "delta_beta_60": 0.2441086177430595,
+     "slope": -0.3995264533125832
+    },
+    "reps": {
+     "cbb": 9999,
+     "matched": 4999,
+     "permR": 9999,
+     "phase": 9999
+    },
+    "rows": 4928,
+    "rule": "matched-Gamma p<0.05 and at least two model-free p<0.05",
+    "status": "PASS"
+   },
+   "cross_vendor": {
+    "detail": {
+     "equity": {
+      "second_vendor": "MISSING"
+     },
+     "rate": {
+      "second_vendor": "MISSING"
+     }
+    },
+    "status": "BLOCKED"
+   },
+   "full_sample_bands": {
+    "1": {
+     "beta": -0.4087563316442541,
+     "hi": -0.2244167853337338,
+     "lo": -0.6260564847889445,
+     "se": 0.09918288209068568
+    },
+    "126": {
+     "beta": -0.30959021552754895,
+     "hi": 0.9534764524078975,
+     "lo": -0.7659141829623622,
+     "se": 0.455051913906043
+    },
+    "20": {
+     "beta": 0.08993623778503422,
+     "hi": 0.4374608531279372,
+     "lo": -0.37476822633798285,
+     "se": 0.20650957759684446
+    },
+    "60": {
+     "beta": -0.16464771390119462,
+     "hi": 0.7023360199567219,
+     "lo": -0.5628852944903189,
+     "se": 0.32168551034824244
+    }
+   },
+   "identification": {
+    "coverage": 1.0,
+    "robustness_point_only": {
+     "126": {
+      "beta_1": 1.2690177249106365,
+      "beta_126": 1.7066282219944187,
+      "beta_20": 2.056504735119565,
+      "beta_60": 1.6020165921154412
+     },
+     "504": {
+      "beta_1": 0.40102726067869515,
+      "beta_126": 1.1900967539798084,
+      "beta_20": 0.6539531451662242,
+      "beta_60": 0.3795890982001795
+     }
+    },
+    "rows": {
+     "1": {
+      "W": 252,
+      "beta_hat": 0.954957756870664,
+      "ci_high": 1.3732448778982393,
+      "ci_low": 0.5997500083878412,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": true,
+       "n_eff_ok": true
+      },
+      "h": 1,
+      "mdg": 0.40722864180607216,
+      "n_eff": 252.0,
+      "se": 0.20361432090303608,
+      "se_ratio_to_h1": 1.0,
+      "verdict_bearing": true
+     },
+     "126": {
+      "W": 252,
+      "beta_hat": 1.210051635262216,
+      "ci_high": 3.1013340819337407,
+      "ci_low": -1.0198811195915283,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 126,
+      "mdg": 2.1110427586090674,
+      "n_eff": 2.0,
+      "se": 1.0555213793045337,
+      "se_ratio_to_h1": 5.183925053126235,
+      "verdict_bearing": false
+     },
+     "20": {
+      "W": 252,
+      "beta_hat": 0.9948861660215055,
+      "ci_high": 2.219583992601694,
+      "ci_low": 0.11349381928337456,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 20,
+      "mdg": 1.0970848348971178,
+      "n_eff": 12.6,
+      "se": 0.5485424174485589,
+      "se_ratio_to_h1": 2.694026702128591,
+      "verdict_bearing": false
+     },
+     "60": {
+      "W": 252,
+      "beta_hat": 0.8507752106254537,
+      "ci_high": 2.6681543416324707,
+      "ci_low": -0.44631450952310725,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 60,
+      "mdg": 1.6074673426476414,
+      "n_eff": 4.2,
+      "se": 0.8037336713238207,
+      "se_ratio_to_h1": 3.9473337030481743,
+      "verdict_bearing": false
+     }
+    },
+    "verdict_bearing_horizons": [
+     1
+    ],
+    "window": 252
+   },
+   "qc_anomaly_flags": {
+    "equity_anomaly_flags": 7,
+    "rate_anomaly_flags": 0
+   },
+   "selection": {
+    "composite_rate": false,
+    "end": "2026-07-02",
+    "equity": "XIU.TO",
+    "rate": "XGB.TO",
+    "rows": 4928,
+    "start": "2006-11-13",
+    "status": "SELECTED"
+   },
+   "sign_convention": {
+    "macro_convention": "NOT AVAILABLE",
+    "tradable_beta1_sign": 1,
+    "tradable_corr_ER": -0.12511
+   },
+   "verdict": "GREEN"
+  },
+  "Germany": {
+   "battery_a": {
+    "nulls": {
+     "cbb": {
+      "familywise_max_p": 0.0016,
+      "monte_carlo_se": 0.0003996798718974975,
+      "p_each": [
+       0.4229,
+       0.0004,
+       0.636
+      ],
+      "real": [
+       0.07002577137169941,
+       1.0095727366196632,
+       0.040070115825822455
+      ],
+      "reps": 9999
+     },
+     "matched": {
+      "familywise_max_p": 0.0004,
+      "monte_carlo_se": 0.0001999599959991998,
+      "p_each": [
+       0.4601,
+       0.0001,
+       0.639
+      ],
+      "real": [
+       0.07002577137169941,
+       1.0095727366196632,
+       0.040070115825822455
+      ],
+      "reps": 9999
+     },
+     "permR": {
+      "familywise_max_p": 0.0001,
+      "monte_carlo_se": 9.999499987499375e-05,
+      "p_each": [
+       0.4492,
+       0.0001,
+       0.6135
+      ],
+      "real": [
+       0.07002577137169941,
+       1.0095727366196632,
+       0.040070115825822455
+      ],
+      "reps": 9999
+     },
+     "phase": {
+      "familywise_max_p": 0.0003,
+      "monte_carlo_se": 0.00017317909804592468,
+      "p_each": [
+       0.4242,
+       0.0001,
+       0.6028
+      ],
+      "real": [
+       0.07002577137169941,
+       1.0095727366196632,
+       0.040070115825822455
+      ],
+      "reps": 9999
+     }
+    },
+    "rule": "matched p<0.05 and at least two model-free p<0.05",
+    "statistics": [
+     "slow_cross_lag_mass",
+     "annual_block_corr_amplitude",
+     "beta60_minus_beta1"
+    ],
+    "status": "PASS",
+    "weekly_rows": 940
+   },
+   "battery_b": {
+    "components": [
+     "delta_beta_20",
+     "delta_beta_60",
+     "delta_beta_126",
+     "slope",
+     "curvature"
+    ],
+    "matched_construction": "spectral synthesis, lag cap 252 (AMENDMENT_01)",
+    "nulls": {
+     "cbb": {
+      "family_statistic": 2.179922798034994,
+      "familywise_p": 0.1037,
+      "mc_se_at_fam_p": 0.003048709727081278,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.2592,
+        "real": 0.148006088106196,
+        "std_dev_from_null": 1.1110241943100747
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.335,
+        "real": 0.23380238025094788,
+        "std_dev_from_null": 0.9541652963631002
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0319,
+        "real": 0.20315912022077862,
+        "std_dev_from_null": 2.179922798034994
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.3827,
+        "real": 0.14447770618276523,
+        "std_dev_from_null": 0.8678388170599775
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.8814,
+        "real": 0.03064326003016926,
+        "std_dev_from_null": 0.14276834656160234
+       }
+      }
+     },
+     "matched": {
+      "family_statistic": 2.535969494184278,
+      "familywise_p": 0.0452,
+      "mc_se_at_fam_p": 0.0029379230759160454,
+      "per_component": {
+       "curvature": {
+        "n_draws": 4999,
+        "p": 0.238,
+        "real": 0.148006088106196,
+        "std_dev_from_null": 0.8707603471399231
+       },
+       "delta_beta_126": {
+        "n_draws": 4999,
+        "p": 0.2726,
+        "real": 0.23380238025094788,
+        "std_dev_from_null": 1.29421401165378
+       },
+       "delta_beta_20": {
+        "n_draws": 4999,
+        "p": 0.0392,
+        "real": 0.20315912022077862,
+        "std_dev_from_null": 2.535969494184278
+       },
+       "delta_beta_60": {
+        "n_draws": 4999,
+        "p": 0.3706,
+        "real": 0.14447770618276523,
+        "std_dev_from_null": 1.3608634316638675
+       },
+       "slope": {
+        "n_draws": 4999,
+        "p": 0.873,
+        "real": 0.03064326003016926,
+        "std_dev_from_null": 0.21871194481761838
+       }
+      }
+     },
+     "permR": {
+      "family_statistic": 2.1826263890062783,
+      "familywise_p": 0.0949,
+      "mc_se_at_fam_p": 0.0029307676468802502,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.1844,
+        "real": 0.148006088106196,
+        "std_dev_from_null": 1.336829561187625
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.2468,
+        "real": 0.23380238025094788,
+        "std_dev_from_null": 1.0389060058032225
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.03,
+        "real": 0.20315912022077862,
+        "std_dev_from_null": 2.1826263890062783
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.3603,
+        "real": 0.14447770618276523,
+        "std_dev_from_null": 0.9034380012414659
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.8482,
+        "real": 0.03064326003016926,
+        "std_dev_from_null": 0.16147730815185643
+       }
+      }
+     },
+     "phase": {
+      "family_statistic": 2.1519958165713007,
+      "familywise_p": 0.1045,
+      "mc_se_at_fam_p": 0.003059080744275966,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.1712,
+        "real": 0.148006088106196,
+        "std_dev_from_null": 1.3698271624865495
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.2847,
+        "real": 0.23380238025094788,
+        "std_dev_from_null": 1.0934703961778802
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0316,
+        "real": 0.20315912022077862,
+        "std_dev_from_null": 2.1519958165713007
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.3658,
+        "real": 0.14447770618276523,
+        "std_dev_from_null": 0.9242884513331633
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.8715,
+        "real": 0.03064326003016926,
+        "std_dev_from_null": 0.17088827522651184
+       }
+      }
+     }
+    },
+    "real": {
+     "curvature": 0.148006088106196,
+     "delta_beta_126": 0.23380238025094788,
+     "delta_beta_20": 0.20315912022077862,
+     "delta_beta_60": 0.14447770618276523,
+     "slope": 0.03064326003016926
+    },
+    "reps": {
+     "cbb": 9999,
+     "matched": 4999,
+     "permR": 9999,
+     "phase": 9999
+    },
+    "rows": 4696,
+    "rule": "matched-Gamma p<0.05 and at least two model-free p<0.05",
+    "status": "FAIL"
+   },
+   "cross_vendor": {
+    "detail": {
+     "equity": {
+      "second_vendor": "MISSING"
+     },
+     "rate": {
+      "second_vendor": "MISSING"
+     }
+    },
+    "status": "BLOCKED"
+   },
+   "full_sample_bands": {
+    "1": {
+     "beta": -0.44621450858989203,
+     "hi": -0.32971638315702295,
+     "lo": -0.5716134174447053,
+     "se": 0.06277197696674897
+    },
+    "126": {
+     "beta": -0.21241212833894416,
+     "hi": 0.27881016978569406,
+     "lo": -0.7801945672485405,
+     "se": 0.26665006800601654
+    },
+    "20": {
+     "beta": -0.24305538836911342,
+     "hi": -0.056206370290850946,
+     "lo": -0.5399038621763123,
+     "se": 0.12713547366119737
+    },
+    "60": {
+     "beta": -0.3017368024071268,
+     "hi": 0.11111125036874729,
+     "lo": -0.6370359489021712,
+     "se": 0.19645462552355802
+    }
+   },
+   "identification": {
+    "coverage": 1.0,
+    "robustness_point_only": {
+     "126": {
+      "beta_1": 1.2806496498745092,
+      "beta_126": 0.7457060414092872,
+      "beta_20": 1.0803859999588112,
+      "beta_60": 0.9474925016230913
+     },
+     "504": {
+      "beta_1": 0.05869129713716914,
+      "beta_126": -0.46494540303753934,
+      "beta_20": -0.233047447958323,
+      "beta_60": -0.43007617426181494
+     }
+    },
+    "rows": {
+     "1": {
+      "W": 252,
+      "beta_hat": 0.8233811247193407,
+      "ci_high": 1.3292317233719684,
+      "ci_low": 0.3828352175380707,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": true,
+       "n_eff_ok": true
+      },
+      "h": 1,
+      "mdg": 0.4860967993663705,
+      "n_eff": 252.0,
+      "se": 0.24304839968318526,
+      "se_ratio_to_h1": 1.0,
+      "verdict_bearing": true
+     },
+     "126": {
+      "W": 252,
+      "beta_hat": 0.7727140029573721,
+      "ci_high": 2.811262450038778,
+      "ci_low": -1.5570624156180601,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 126,
+      "mdg": 2.271448571122404,
+      "n_eff": 2.0,
+      "se": 1.135724285561202,
+      "se_ratio_to_h1": 4.6728317777102175,
+      "verdict_bearing": false
+     },
+     "20": {
+      "W": 252,
+      "beta_hat": 0.4843947863355847,
+      "ci_high": 1.5254676236807523,
+      "ci_low": -0.3151500255939617,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 20,
+      "mdg": 0.9302623517958768,
+      "n_eff": 12.6,
+      "se": 0.4651311758979384,
+      "se_ratio_to_h1": 1.9137388952333736,
+      "verdict_bearing": false
+     },
+     "60": {
+      "W": 252,
+      "beta_hat": 0.3719278537114198,
+      "ci_high": 2.3036599343761157,
+      "ci_low": -0.9860909569947288,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 60,
+      "mdg": 1.6311793440386064,
+      "n_eff": 4.2,
+      "se": 0.8155896720193032,
+      "se_ratio_to_h1": 3.3556677315400067,
+      "verdict_bearing": false
+     }
+    },
+    "verdict_bearing_horizons": [
+     1
+    ],
+    "window": 252
+   },
+   "qc_anomaly_flags": {
+    "equity_anomaly_flags": 3,
+    "rate_anomaly_flags": 0
+   },
+   "selection": {
+    "composite_rate": false,
+    "end": "2026-07-03",
+    "equity": "EXS1.DE",
+    "rate": "EXX6.DE",
+    "rows": 4696,
+    "start": "2008-01-03",
+    "status": "SELECTED"
+   },
+   "sign_convention": {
+    "macro_convention": "NOT AVAILABLE",
+    "tradable_beta1_sign": 1,
+    "tradable_corr_ER": -0.236538
+   },
+   "verdict": "YELLOW"
+  },
+  "Japan": {
+   "battery_a": {
+    "nulls": {
+     "cbb": {
+      "familywise_max_p": 0.0579,
+      "monte_carlo_se": 0.002335542549387615,
+      "p_each": [
+       0.2425,
+       0.0199,
+       0.4075
+      ],
+      "real": [
+       0.1477063593017956,
+       0.7253946829670284,
+       0.09915890771197
+      ],
+      "reps": 9999
+     },
+     "matched": {
+      "familywise_max_p": 0.0146,
+      "monte_carlo_se": 0.0011994515413304534,
+      "p_each": [
+       0.26,
+       0.0033,
+       0.4423
+      ],
+      "real": [
+       0.1477063593017956,
+       0.7253946829670284,
+       0.09915890771197
+      ],
+      "reps": 9999
+     },
+     "permR": {
+      "familywise_max_p": 0.0335,
+      "monte_carlo_se": 0.00179938183829892,
+      "p_each": [
+       0.267,
+       0.0163,
+       0.3778
+      ],
+      "real": [
+       0.1477063593017956,
+       0.7253946829670284,
+       0.09915890771197
+      ],
+      "reps": 9999
+     },
+     "phase": {
+      "familywise_max_p": 0.0156,
+      "monte_carlo_se": 0.001239219108955313,
+      "p_each": [
+       0.328,
+       0.0072,
+       0.4602
+      ],
+      "real": [
+       0.1477063593017956,
+       0.7253946829670284,
+       0.09915890771197
+      ],
+      "reps": 9999
+     }
+    },
+    "rule": "matched p<0.05 and at least two model-free p<0.05",
+    "statistics": [
+     "slow_cross_lag_mass",
+     "annual_block_corr_amplitude",
+     "beta60_minus_beta1"
+    ],
+    "status": "PASS",
+    "weekly_rows": 421
+   },
+   "battery_b": {
+    "components": [
+     "delta_beta_20",
+     "delta_beta_60",
+     "delta_beta_126",
+     "slope",
+     "curvature"
+    ],
+    "matched_construction": "spectral synthesis, lag cap 252 (AMENDMENT_01)",
+    "nulls": {
+     "cbb": {
+      "family_statistic": 0.932516828055702,
+      "familywise_p": 0.4178,
+      "mc_se_at_fam_p": 0.004931968775245845,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.5742,
+        "real": 0.41574878623906775,
+        "std_dev_from_null": 0.36647361440481124
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.272,
+        "real": -1.479200207186352,
+        "std_dev_from_null": 0.6821150871335102
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.6742,
+        "real": 0.24687849011683796,
+        "std_dev_from_null": 0.25578814280488926
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.3785,
+        "real": -0.8240352516542909,
+        "std_dev_from_null": 0.5609445517499714
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.1464,
+        "real": -1.72607869730319,
+        "std_dev_from_null": 0.932516828055702
+       }
+      }
+     },
+     "matched": {
+      "family_statistic": 1.5495841227899214,
+      "familywise_p": 0.3496,
+      "mc_se_at_fam_p": 0.0067435871759768925,
+      "per_component": {
+       "curvature": {
+        "n_draws": 4999,
+        "p": 0.6474,
+        "real": 0.41574878623906775,
+        "std_dev_from_null": 0.4734246441455895
+       },
+       "delta_beta_126": {
+        "n_draws": 4999,
+        "p": 0.2536,
+        "real": -1.479200207186352,
+        "std_dev_from_null": 1.300486138481233
+       },
+       "delta_beta_20": {
+        "n_draws": 4999,
+        "p": 0.7452,
+        "real": 0.24687849011683796,
+        "std_dev_from_null": 0.10345213547127838
+       },
+       "delta_beta_60": {
+        "n_draws": 4999,
+        "p": 0.4148,
+        "real": -0.8240352516542909,
+        "std_dev_from_null": 1.0380792854338095
+       },
+       "slope": {
+        "n_draws": 4999,
+        "p": 0.1298,
+        "real": -1.72607869730319,
+        "std_dev_from_null": 1.5495841227899214
+       }
+      }
+     },
+     "permR": {
+      "family_statistic": 2.1246184033066564,
+      "familywise_p": 0.1066,
+      "mc_se_at_fam_p": 0.00308604018120309,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.6661,
+        "real": 0.41574878623906775,
+        "std_dev_from_null": 0.34721128005588814
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.2425,
+        "real": -1.479200207186352,
+        "std_dev_from_null": 1.686926033753516
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.6914,
+        "real": 0.24687849011683796,
+        "std_dev_from_null": 0.3031931596123938
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.3357,
+        "real": -0.8240352516542909,
+        "std_dev_from_null": 1.0659337121744685
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.0976,
+        "real": -1.72607869730319,
+        "std_dev_from_null": 2.1246184033066564
+       }
+      }
+     },
+     "phase": {
+      "family_statistic": 1.58862067621379,
+      "familywise_p": 0.3503,
+      "mc_se_at_fam_p": 0.004770638426877476,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.6773,
+        "real": 0.41574878623906775,
+        "std_dev_from_null": 0.4503789018335689
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.2351,
+        "real": -1.479200207186352,
+        "std_dev_from_null": 1.1948303762645642
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.7312,
+        "real": 0.24687849011683796,
+        "std_dev_from_null": 0.33125453987914355
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.4209,
+        "real": -0.8240352516542909,
+        "std_dev_from_null": 0.8304484554705861
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.1126,
+        "real": -1.72607869730319,
+        "std_dev_from_null": 1.58862067621379
+       }
+      }
+     }
+    },
+    "real": {
+     "curvature": 0.41574878623906775,
+     "delta_beta_126": -1.479200207186352,
+     "delta_beta_20": 0.24687849011683796,
+     "delta_beta_60": -0.8240352516542909,
+     "slope": -1.72607869730319
+    },
+    "reps": {
+     "cbb": 9999,
+     "matched": 4999,
+     "permR": 9999,
+     "phase": 9999
+    },
+    "rows": 2105,
+    "rule": "matched-Gamma p<0.05 and at least two model-free p<0.05",
+    "status": "FAIL"
+   },
+   "cross_vendor": {
+    "detail": {
+     "equity": {
+      "second_vendor": "MISSING"
+     },
+     "rate": {
+      "second_vendor": "MISSING"
+     }
+    },
+    "status": "BLOCKED"
+   },
+   "full_sample_bands": {
+    "1": {
+     "beta": 0.058007983481870175,
+     "hi": 1.6404202891467785,
+     "lo": -0.7768600214584543,
+     "se": 0.6093908338870235
+    },
+    "126": {
+     "beta": -1.4211922237044818,
+     "hi": 9.451348336525712,
+     "lo": -4.046450994999663,
+     "se": 3.293955859515795
+    },
+    "20": {
+     "beta": 0.30488647359870813,
+     "hi": 4.227727716063359,
+     "lo": -1.4354249933391372,
+     "se": 1.409079472587812
+    },
+    "60": {
+     "beta": -0.7660272681724207,
+     "hi": 7.2187249678600125,
+     "lo": -2.640069471098623,
+     "se": 2.357764992752894
+    }
+   },
+   "identification": {
+    "coverage": 1.0,
+    "robustness_point_only": {
+     "126": {
+      "beta_1": 7.699548640813906,
+      "beta_126": 0.3730837354041042,
+      "beta_20": 5.154678842261131,
+      "beta_60": 4.3511857762774495
+     },
+     "504": {
+      "beta_1": 0.2277977094829339,
+      "beta_126": -3.0276104350816673,
+      "beta_20": 0.29590357446019827,
+      "beta_60": -1.1667768679552375
+     }
+    },
+    "rows": {
+     "1": {
+      "W": 252,
+      "beta_hat": 3.4226782201161723,
+      "ci_high": 13.077286837259269,
+      "ci_low": -0.18876954988003616,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 1,
+      "mdg": 7.530024357773151,
+      "n_eff": 252.0,
+      "se": 3.7650121788865754,
+      "se_ratio_to_h1": 1.0,
+      "verdict_bearing": false
+     },
+     "126": {
+      "W": 252,
+      "beta_hat": 1.6061286062021967,
+      "ci_high": 63.800261507344395,
+      "ci_low": -33.88481622333499,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 126,
+      "mdg": 43.838658521535365,
+      "n_eff": 2.0,
+      "se": 21.919329260767682,
+      "se_ratio_to_h1": 5.821848169226871,
+      "verdict_bearing": false
+     },
+     "20": {
+      "W": 252,
+      "beta_hat": 4.378980714422372,
+      "ci_high": 29.89601184047516,
+      "ci_low": -2.064088590447932,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 20,
+      "mdg": 16.820845499807852,
+      "n_eff": 12.6,
+      "se": 8.410422749903926,
+      "se_ratio_to_h1": 2.2338367979439404,
+      "verdict_bearing": false
+     },
+     "60": {
+      "W": 252,
+      "beta_hat": 3.086200948339692,
+      "ci_high": 49.45666830891551,
+      "ci_low": -12.66173070259559,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 60,
+      "mdg": 30.17245422974429,
+      "n_eff": 4.2,
+      "se": 15.086227114872145,
+      "se_ratio_to_h1": 4.006953071618904,
+      "verdict_bearing": false
+     }
+    },
+    "verdict_bearing_horizons": [],
+    "window": 252
+   },
+   "qc_anomaly_flags": {
+    "equity_anomaly_flags": 5,
+    "rate_anomaly_flags": 6
+   },
+   "selection": {
+    "composite_rate": false,
+    "end": "2026-07-03",
+    "equity": "1306.T",
+    "rate": "2510.T",
+    "rows": 2105,
+    "start": "2017-12-07",
+    "status": "SELECTED"
+   },
+   "sign_convention": {
+    "macro_convention": "NOT AVAILABLE",
+    "tradable_beta1_sign": 1,
+    "tradable_corr_ER": 0.002644
+   },
+   "verdict": "YELLOW"
+  },
+  "UK": {
+   "battery_a": {
+    "nulls": {
+     "cbb": {
+      "familywise_max_p": 0.0125,
+      "monte_carlo_se": 0.0011110243021644486,
+      "p_each": [
+       0.1924,
+       0.0023,
+       0.2411
+      ],
+      "real": [
+       0.11941209913043521,
+       0.8675212681671767,
+       0.11705250687138793
+      ],
+      "reps": 9999
+     },
+     "matched": {
+      "familywise_max_p": 0.0037,
+      "monte_carlo_se": 0.0006071498991188255,
+      "p_each": [
+       0.1734,
+       0.0003,
+       0.289
+      ],
+      "real": [
+       0.11941209913043521,
+       0.8675212681671767,
+       0.11705250687138793
+      ],
+      "reps": 9999
+     },
+     "permR": {
+      "familywise_max_p": 0.0099,
+      "monte_carlo_se": 0.0009900499987374374,
+      "p_each": [
+       0.2896,
+       0.0034,
+       0.321
+      ],
+      "real": [
+       0.11941209913043521,
+       0.8675212681671767,
+       0.11705250687138793
+      ],
+      "reps": 9999
+     },
+     "phase": {
+      "familywise_max_p": 0.0037,
+      "monte_carlo_se": 0.0006071498991188255,
+      "p_each": [
+       0.283,
+       0.0006,
+       0.3156
+      ],
+      "real": [
+       0.11941209913043521,
+       0.8675212681671767,
+       0.11705250687138793
+      ],
+      "reps": 9999
+     }
+    },
+    "rule": "matched p<0.05 and at least two model-free p<0.05",
+    "statistics": [
+     "slow_cross_lag_mass",
+     "annual_block_corr_amplitude",
+     "beta60_minus_beta1"
+    ],
+    "status": "PASS",
+    "weekly_rows": 884
+   },
+   "battery_b": {
+    "components": [
+     "delta_beta_20",
+     "delta_beta_60",
+     "delta_beta_126",
+     "slope",
+     "curvature"
+    ],
+    "matched_construction": "spectral synthesis, lag cap 252 (AMENDMENT_01)",
+    "nulls": {
+     "cbb": {
+      "family_statistic": 2.8082985385911776,
+      "familywise_p": 0.0305,
+      "mc_se_at_fam_p": 0.001719585705918725,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.8038,
+        "real": 0.03484816571682499,
+        "std_dev_from_null": 0.2522875738523248
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.6379,
+        "real": 0.11342803837228618,
+        "std_dev_from_null": 0.4479090280054483
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0091,
+        "real": 0.29247109075649663,
+        "std_dev_from_null": 2.8082985385911776
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.281,
+        "real": 0.1855254817059789,
+        "std_dev_from_null": 1.0395682520122842
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.3973,
+        "real": -0.17904305238421042,
+        "std_dev_from_null": 0.798613645601436
+       }
+      }
+     },
+     "matched": {
+      "family_statistic": 3.595013512530229,
+      "familywise_p": 0.0018,
+      "mc_se_at_fam_p": 0.0005994597567810536,
+      "per_component": {
+       "curvature": {
+        "n_draws": 4999,
+        "p": 0.8148,
+        "real": 0.03484816571682499,
+        "std_dev_from_null": 0.14377227361943426
+       },
+       "delta_beta_126": {
+        "n_draws": 4999,
+        "p": 0.615,
+        "real": 0.11342803837228618,
+        "std_dev_from_null": 1.0455059008978431
+       },
+       "delta_beta_20": {
+        "n_draws": 4999,
+        "p": 0.0106,
+        "real": 0.29247109075649663,
+        "std_dev_from_null": 3.595013512530229
+       },
+       "delta_beta_60": {
+        "n_draws": 4999,
+        "p": 0.3364,
+        "real": 0.1855254817059789,
+        "std_dev_from_null": 1.9252854850349825
+       },
+       "slope": {
+        "n_draws": 4999,
+        "p": 0.3354,
+        "real": -0.17904305238421042,
+        "std_dev_from_null": 0.7659699304967184
+       }
+      }
+     },
+     "permR": {
+      "family_statistic": 2.8772115880464955,
+      "familywise_p": 0.0142,
+      "mc_se_at_fam_p": 0.001183146651941339,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.7812,
+        "real": 0.03484816571682499,
+        "std_dev_from_null": 0.2564152747258661
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.6564,
+        "real": 0.11342803837228618,
+        "std_dev_from_null": 0.3835831361863784
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0037,
+        "real": 0.29247109075649663,
+        "std_dev_from_null": 2.8772115880464955
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.2685,
+        "real": 0.1855254817059789,
+        "std_dev_from_null": 1.0402409923583154
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.4323,
+        "real": -0.17904305238421042,
+        "std_dev_from_null": 0.8846290127352912
+       }
+      }
+     },
+     "phase": {
+      "family_statistic": 2.9508840250645454,
+      "familywise_p": 0.0076,
+      "mc_se_at_fam_p": 0.0008684607072285999,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.7897,
+        "real": 0.03484816571682499,
+        "std_dev_from_null": 0.2536032137993512
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.6355,
+        "real": 0.11342803837228618,
+        "std_dev_from_null": 0.5013882004424729
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0023,
+        "real": 0.29247109075649663,
+        "std_dev_from_null": 2.9508840250645454
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.2593,
+        "real": 0.1855254817059789,
+        "std_dev_from_null": 1.1462764293767274
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.3887,
+        "real": -0.17904305238421042,
+        "std_dev_from_null": 0.8824081225449245
+       }
+      }
+     }
+    },
+    "real": {
+     "curvature": 0.03484816571682499,
+     "delta_beta_126": 0.11342803837228618,
+     "delta_beta_20": 0.29247109075649663,
+     "delta_beta_60": 0.1855254817059789,
+     "slope": -0.17904305238421042
+    },
+    "reps": {
+     "cbb": 9999,
+     "matched": 4999,
+     "permR": 9999,
+     "phase": 9999
+    },
+    "rows": 4419,
+    "rule": "matched-Gamma p<0.05 and at least two model-free p<0.05",
+    "status": "PASS"
+   },
+   "cross_vendor": {
+    "detail": {
+     "equity": {
+      "second_vendor": "MISSING"
+     },
+     "rate": {
+      "second_vendor": "MISSING"
+     }
+    },
+    "status": "BLOCKED"
+   },
+   "full_sample_bands": {
+    "1": {
+     "beta": -0.29074795044563506,
+     "hi": -0.16824307512611947,
+     "lo": -0.4325833658431324,
+     "se": 0.0703225522018936
+    },
+    "126": {
+     "beta": -0.17731991207334888,
+     "hi": 0.4812663594278657,
+     "lo": -0.6032530706288811,
+     "se": 0.286234217862448
+    },
+    "20": {
+     "beta": 0.0017231403108615554,
+     "hi": 0.19589399864393894,
+     "lo": -0.3253918911071873,
+     "se": 0.13378284859540185
+    },
+    "60": {
+     "beta": -0.10522246873965616,
+     "hi": 0.3339615668839513,
+     "lo": -0.48287232556080456,
+     "se": 0.20821758117645342
+    }
+   },
+   "identification": {
+    "coverage": 1.0,
+    "robustness_point_only": {
+     "126": {
+      "beta_1": 0.8523033498049035,
+      "beta_126": 0.6220885502496394,
+      "beta_20": 1.334053095517077,
+      "beta_60": 0.7921948592388379
+     },
+     "504": {
+      "beta_1": 0.5511201030918886,
+      "beta_126": 0.6645698454773415,
+      "beta_20": 0.6803315376833625,
+      "beta_60": 0.5704419612463004
+     }
+    },
+    "rows": {
+     "1": {
+      "W": 252,
+      "beta_hat": 0.8137394396158733,
+      "ci_high": 1.3695340493213886,
+      "ci_low": 0.4312763134328168,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": true,
+       "n_eff_ok": true
+      },
+      "h": 1,
+      "mdg": 0.49965947519350257,
+      "n_eff": 252.0,
+      "se": 0.24982973759675128,
+      "se_ratio_to_h1": 1.0,
+      "verdict_bearing": true
+     },
+     "126": {
+      "W": 252,
+      "beta_hat": 1.070591427007328,
+      "ci_high": 2.693448930714026,
+      "ci_low": -0.6715438948149886,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 126,
+      "mdg": 1.7329810536515857,
+      "n_eff": 2.0,
+      "se": 0.8664905268257929,
+      "se_ratio_to_h1": 3.4683242081628816,
+      "verdict_bearing": false
+     },
+     "20": {
+      "W": 252,
+      "beta_hat": 1.1237117782066597,
+      "ci_high": 1.90358455658024,
+      "ci_low": 0.16557201824896214,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 20,
+      "mdg": 0.9068765842199475,
+      "n_eff": 12.6,
+      "se": 0.4534382921099738,
+      "se_ratio_to_h1": 1.814989266177215,
+      "verdict_bearing": false
+     },
+     "60": {
+      "W": 252,
+      "beta_hat": 0.7084865811519176,
+      "ci_high": 2.41391181114456,
+      "ci_low": -0.24840352431028276,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 60,
+      "mdg": 1.3515825598824323,
+      "n_eff": 4.2,
+      "se": 0.6757912799412161,
+      "se_ratio_to_h1": 2.7050073639832535,
+      "verdict_bearing": false
+     }
+    },
+    "verdict_bearing_horizons": [
+     1
+    ],
+    "window": 252
+   },
+   "qc_anomaly_flags": {
+    "equity_anomaly_flags": 3,
+    "rate_anomaly_flags": 2
+   },
+   "selection": {
+    "composite_rate": false,
+    "end": "2026-07-03",
+    "equity": "ISF.L",
+    "rate": "IGLT.L",
+    "rows": 4419,
+    "start": "2009-01-05",
+    "status": "SELECTED"
+   },
+   "sign_convention": {
+    "macro_convention": "NOT AVAILABLE",
+    "tradable_beta1_sign": 1,
+    "tradable_corr_ER": -0.150189
+   },
+   "verdict": "GREEN"
+  },
+  "US": {
+   "battery_a": {
+    "nulls": {
+     "cbb": {
+      "familywise_max_p": 0.0004,
+      "monte_carlo_se": 0.0001999599959991998,
+      "p_each": [
+       0.4933,
+       0.0001,
+       0.3889
+      ],
+      "real": [
+       0.049548930043426226,
+       1.092470724896224,
+       0.057985879062722095
+      ],
+      "reps": 9999
+     },
+     "matched": {
+      "familywise_max_p": 0.0001,
+      "monte_carlo_se": 9.999499987499375e-05,
+      "p_each": [
+       0.5542,
+       0.0001,
+       0.4408
+      ],
+      "real": [
+       0.049548930043426226,
+       1.092470724896224,
+       0.057985879062722095
+      ],
+      "reps": 9999
+     },
+     "permR": {
+      "familywise_max_p": 0.0001,
+      "monte_carlo_se": 9.999499987499375e-05,
+      "p_each": [
+       0.5109,
+       0.0001,
+       0.425
+      ],
+      "real": [
+       0.049548930043426226,
+       1.092470724896224,
+       0.057985879062722095
+      ],
+      "reps": 9999
+     },
+     "phase": {
+      "familywise_max_p": 0.0001,
+      "monte_carlo_se": 9.999499987499375e-05,
+      "p_each": [
+       0.5083,
+       0.0001,
+       0.4312
+      ],
+      "real": [
+       0.049548930043426226,
+       1.092470724896224,
+       0.057985879062722095
+      ],
+      "reps": 9999
+     }
+    },
+    "rule": "matched p<0.05 and at least two model-free p<0.05",
+    "statistics": [
+     "slow_cross_lag_mass",
+     "annual_block_corr_amplitude",
+     "beta60_minus_beta1"
+    ],
+    "status": "PASS",
+    "weekly_rows": 1204
+   },
+   "battery_b": {
+    "components": [
+     "delta_beta_20",
+     "delta_beta_60",
+     "delta_beta_126",
+     "slope",
+     "curvature"
+    ],
+    "matched_construction": "spectral synthesis, lag cap 252 (AMENDMENT_01)",
+    "nulls": {
+     "cbb": {
+      "family_statistic": 3.7679370461664066,
+      "familywise_p": 0.0021,
+      "mc_se_at_fam_p": 0.0004577761461675346,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.6881,
+        "real": 0.05686331067702838,
+        "std_dev_from_null": 0.3626297547617537
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.4205,
+        "real": 0.21391198022904312,
+        "std_dev_from_null": 0.7731111051995415
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0005,
+        "real": 0.4289024645946085,
+        "std_dev_from_null": 3.7679370461664066
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.1181,
+        "real": 0.2929755670733116,
+        "std_dev_from_null": 1.54957240971468
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.3403,
+        "real": -0.2149904843655654,
+        "std_dev_from_null": 0.9366828829546765
+       }
+      }
+     },
+     "matched": {
+      "family_statistic": 4.673660947458704,
+      "familywise_p": 0.0004,
+      "mc_se_at_fam_p": 0.00028278613827413816,
+      "per_component": {
+       "curvature": {
+        "n_draws": 4999,
+        "p": 0.684,
+        "real": 0.05686331067702838,
+        "std_dev_from_null": 0.8985891847821171
+       },
+       "delta_beta_126": {
+        "n_draws": 4999,
+        "p": 0.433,
+        "real": 0.21391198022904312,
+        "std_dev_from_null": 1.204946355128895
+       },
+       "delta_beta_20": {
+        "n_draws": 4999,
+        "p": 0.0008,
+        "real": 0.4289024645946085,
+        "std_dev_from_null": 4.673660947458704
+       },
+       "delta_beta_60": {
+        "n_draws": 4999,
+        "p": 0.1036,
+        "real": 0.2929755670733116,
+        "std_dev_from_null": 2.0523370037099853
+       },
+       "slope": {
+        "n_draws": 4999,
+        "p": 0.3254,
+        "real": -0.2149904843655654,
+        "std_dev_from_null": 0.9133805912986876
+       }
+      }
+     },
+     "permR": {
+      "family_statistic": 3.797213625065571,
+      "familywise_p": 0.0013,
+      "mc_se_at_fam_p": 0.00036032069049667407,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.6473,
+        "real": 0.05686331067702838,
+        "std_dev_from_null": 0.4094820775113977
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.3739,
+        "real": 0.21391198022904312,
+        "std_dev_from_null": 0.8161863052734483
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0013,
+        "real": 0.4289024645946085,
+        "std_dev_from_null": 3.797213625065571
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.0858,
+        "real": 0.2929755670733116,
+        "std_dev_from_null": 1.6148138634102744
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.2908,
+        "real": -0.2149904843655654,
+        "std_dev_from_null": 1.0866118248613468
+       }
+      }
+     },
+     "phase": {
+      "family_statistic": 3.6715363011230218,
+      "familywise_p": 0.001,
+      "mc_se_at_fam_p": 0.0003160696125855822,
+      "per_component": {
+       "curvature": {
+        "n_draws": 9999,
+        "p": 0.6876,
+        "real": 0.05686331067702838,
+        "std_dev_from_null": 0.4012371797889163
+       },
+       "delta_beta_126": {
+        "n_draws": 9999,
+        "p": 0.396,
+        "real": 0.21391198022904312,
+        "std_dev_from_null": 0.8511442824333939
+       },
+       "delta_beta_20": {
+        "n_draws": 9999,
+        "p": 0.0005,
+        "real": 0.4289024645946085,
+        "std_dev_from_null": 3.6715363011230218
+       },
+       "delta_beta_60": {
+        "n_draws": 9999,
+        "p": 0.112,
+        "real": 0.2929755670733116,
+        "std_dev_from_null": 1.588540691893747
+       },
+       "slope": {
+        "n_draws": 9999,
+        "p": 0.3036,
+        "real": -0.2149904843655654,
+        "std_dev_from_null": 1.0320351527489116
+       }
+      }
+     }
+    },
+    "real": {
+     "curvature": 0.05686331067702838,
+     "delta_beta_126": 0.21391198022904312,
+     "delta_beta_20": 0.4289024645946085,
+     "delta_beta_60": 0.2929755670733116,
+     "slope": -0.2149904843655654
+    },
+    "reps": {
+     "cbb": 9999,
+     "matched": 4999,
+     "permR": 9999,
+     "phase": 9999
+    },
+    "rows": 6019,
+    "rule": "matched-Gamma p<0.05 and at least two model-free p<0.05",
+    "status": "PASS"
+   },
+   "cross_vendor": {
+    "detail": {
+     "equity": {
+      "second_vendor": "MISSING"
+     },
+     "rate": {
+      "second_vendor": "MISSING"
+     }
+    },
+    "status": "BLOCKED"
+   },
+   "full_sample_bands": {
+    "1": {
+     "beta": -0.818169383835196,
+     "hi": -0.6035848770271757,
+     "lo": -1.0144296850131975,
+     "se": 0.1049942921896379
+    },
+    "126": {
+     "beta": -0.6042574036061529,
+     "hi": 0.16839474666021528,
+     "lo": -1.032906525608684,
+     "se": 0.3128586947247469
+    },
+    "20": {
+     "beta": -0.3892669192405875,
+     "hi": -0.1421112532801616,
+     "lo": -0.7719996523581397,
+     "se": 0.16293866627431605
+    },
+    "60": {
+     "beta": -0.5251938167618844,
+     "hi": 0.029862660501014493,
+     "lo": -0.8916951512397929,
+     "se": 0.23774698241519843
+    }
+   },
+   "identification": {
+    "coverage": 1.0,
+    "robustness_point_only": {
+     "126": {
+      "beta_1": 1.0726787790465888,
+      "beta_126": -0.6293735362728449,
+      "beta_20": 0.5535189831352623,
+      "beta_60": -1.2980252183728103
+     },
+     "504": {
+      "beta_1": 0.020553368167269413,
+      "beta_126": 0.49077713325060035,
+      "beta_20": -0.28304833440471405,
+      "beta_60": -0.6087152813848405
+     }
+    },
+    "rows": {
+     "1": {
+      "W": 252,
+      "beta_hat": 0.5462962079666072,
+      "ci_high": 1.1809615521346293,
+      "ci_low": -0.195411434276524,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": true,
+       "n_eff_ok": true
+      },
+      "h": 1,
+      "mdg": 0.7143750861521196,
+      "n_eff": 252.0,
+      "se": 0.3571875430760598,
+      "se_ratio_to_h1": 1.0,
+      "verdict_bearing": true
+     },
+     "126": {
+      "W": 252,
+      "beta_hat": 0.24529477786973394,
+      "ci_high": 3.633572293616196,
+      "ci_low": -2.99754653027934,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 126,
+      "mdg": 3.3357471189351595,
+      "n_eff": 2.0,
+      "se": 1.6678735594675798,
+      "se_ratio_to_h1": 4.669461720596514,
+      "verdict_bearing": false
+     },
+     "20": {
+      "W": 252,
+      "beta_hat": 0.39702208818242696,
+      "ci_high": 1.8509208593736968,
+      "ci_low": -0.88594816716665,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": true
+      },
+      "h": 20,
+      "mdg": 1.4366015321221939,
+      "n_eff": 12.6,
+      "se": 0.7183007660610969,
+      "se_ratio_to_h1": 2.0109905286034606,
+      "verdict_bearing": false
+     },
+     "60": {
+      "W": 252,
+      "beta_hat": -0.006322683073295979,
+      "ci_high": 2.838916718655372,
+      "ci_low": -2.031008397713077,
+      "gates": {
+       "coverage_ok": true,
+       "interval_ok": true,
+       "mdg_ok": false,
+       "n_eff_ok": false
+      },
+      "h": 60,
+      "mdg": 2.471714657578577,
+      "n_eff": 4.2,
+      "se": 1.2358573287892884,
+      "se_ratio_to_h1": 3.4599676073421293,
+      "verdict_bearing": false
+     }
+    },
+    "verdict_bearing_horizons": [
+     1
+    ],
+    "window": 252
+   },
+   "qc_anomaly_flags": {
+    "equity_anomaly_flags": 12,
+    "rate_anomaly_flags": 0
+   },
+   "selection": {
+    "composite_rate": false,
+    "end": "2026-07-02",
+    "equity": "SPY",
+    "rate": "IEF",
+    "rows": 6019,
+    "start": "2002-07-31",
+    "status": "SELECTED"
+   },
+   "sign_convention": {
+    "macro_convention": "NOT AVAILABLE",
+    "tradable_beta1_sign": 1,
+    "tradable_corr_ER": -0.295475
+   },
+   "verdict": "GREEN"
+  }
+ },
+ "markets_run": [
+  "Australia",
+  "Canada",
+  "Germany",
+  "Japan",
+  "UK",
+  "US"
+ ],
+ "prereg_sha256": "85b7e3606f8c476a4a234174ae66677a6140d0207747168f7b79cebffb9250c4",
+ "program_verdict": "YELLOW",
+ "runtime_seconds": 753.7,
+ "study": "II \u2014 cross-market measurement replication"
+}

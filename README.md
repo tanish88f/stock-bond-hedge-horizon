@@ -1,0 +1,111 @@
+# How far ahead can one year of data see? The stock–bond hedge ratio by horizon
+
+Hedge ratios are estimated from daily returns and used for holding periods of weeks or months. This project
+asks how much data it takes to say anything about a longer horizon, and whether the ratio really changes with
+the horizon. In six markets, one year of data almost never supports a horizon beyond a day, and the apparent
+change is within the noise once volatility clustering is allowed for.
+
+![Left: share of data windows that can support a hedge ratio, falling from 82% at one day to zero at 60 days with one year of data. Right: the 20-day minus one-day hedge ratio in six markets, against the range expected if there is no effect. No market is significant after adjustment.](figures/summary.png)
+
+**Left:** a window supports a horizon when it holds at least ten blocks of that length and pins the ratio down
+to within 0.75. **Right:** the 20-day ratio is above the one-day ratio in every market, but each gap is about
+as large as noise alone can produce. The p-values allow for testing three horizons.
+
+The paper is [paper/main.pdf](paper/main.pdf). It has not been peer reviewed.
+
+## The idea
+
+The hedge ratio for an `h`-day holding period is the slope of `h`-day stock returns on `h`-day bond returns.
+If daily returns are serially uncorrelated, it is the same at every horizon. To test that, flip the sign of
+both returns on randomly chosen days. The flips keep the size of every return, the stock–bond product of every
+day and the whole pattern of volatility, and they remove all serial correlation.
+
+## What is proved
+
+| | Result |
+|---|---|
+| Proposition 1 | For a fixed horizon the estimate improves with more data. If the horizon grows with the window, it never settles. |
+| Proposition 2 | When the reporting rule is met, a hedge ratio wrong by 1.5 or more looks right with at most the stated probability. |
+
+## What the data show
+
+| Market | 20-day minus 1-day ratio | p, clustering kept | p, clustering ignored |
+|---|---|---|---|
+| United States | +0.43 | 0.053 | 0.001 |
+| United Kingdom | +0.29 | 0.12 | 0.011 |
+| Germany | +0.20 | 0.21 | 0.056 |
+| Canada | +0.50 | 0.09 | 0.006 |
+| Australia | +0.31 | 0.28 | 0.087 |
+| Japan | +0.03 | 0.30 | 0.19 |
+
+- In simulations with clustered volatility and no effect, the usual Gaussian test rejects 14% of the time at a
+  nominal 5%. The sign-flip test rejects 5%.
+- Longer windows do not solve the problem. The one-day ratio itself typically moves by 1 to 2 within five years.
+
+## Limits
+
+- **This corrects my earlier result.** An earlier version reported a horizon effect in three markets. It had
+  changed its pass rule after seeing the data, and its test ignored days when stocks and bonds are volatile
+  together. The original plan and results are in [registration/](registration/README.md).
+- The sign-flip test was chosen after that, on the same data. It is a correction, not a pre-registered test.
+- The test is not strong. With ten years of data it finds a true gap of 0.45 less than half the time.
+- Prices come from one vendor, and two bad Japanese prices had to be removed.
+- Nothing here tests whether a horizon-matched hedge performs better.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python -m pytest                       # a few seconds
+python plots.py                        # the figures and the paper's tables
+python analysis/simulation.py          # size, power and coverage, about 4 minutes
+```
+
+The market results need daily prices, which I cannot redistribute.
+
+```bash
+pip install yfinance
+python data/fetch_prices.py
+python analysis/windows.py             # rolling windows, about half a minute
+python analysis/horizon_test.py        # the test, about half a minute
+```
+
+To use the method on your own returns:
+
+```python
+from hedge_horizon import horizon_beta, block_bootstrap, reportable
+
+beta = horizon_beta(x)                          # x has two columns, stock then bond; 1, 20, 60, 126 days
+se = block_bootstrap(x).std(axis=0, ddof=1)
+ok = reportable(len(x), se)
+```
+
+## Where the numbers come from
+
+| Result | Script | Saved output |
+|---|---|---|
+| Windows that support each horizon | `analysis/windows.py` | `results/coverage_by_horizon.csv`, `results/windows.csv` |
+| Horizon test | `analysis/horizon_test.py` | `results/horizon_test.csv` |
+| Size, power and coverage | `analysis/simulation.py` | `results/simulation.json` |
+| Movement of the one-day ratio | `plots.py` | `results/drift.csv` |
+
+## What's here
+
+```
+hedge_horizon.py  the estimator, its standard error and the reporting rule
+analysis/         one script per analysis
+data/             how to fetch the prices
+results/          saved output
+paper/            the paper and its LaTeX source
+registration/     the plan and results of the earlier study
+tests/            checks of the code and of the saved results
+```
+
+This is research on measuring risk. It is not a trading strategy or investment advice.
+
+To cite this work, see [CITATION.cff](CITATION.cff).
+
+---
+
+Tanish Singh · Iowa State University · Code released under the [MIT License](LICENSE). The paper, results and
+figures are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
