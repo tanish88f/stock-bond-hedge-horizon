@@ -105,9 +105,10 @@ tests/            checks of the code and of the saved results
 This is research on measuring risk. It is not a trading strategy or investment advice.
 
 To cite the paper: Singh, T. (2026). *How Far Ahead Can One Year of Data See? The Horizon of the Stock-Bond Hedge Ratio in Six Markets*. Preprint.
-[doi.org/10.6084/m9.figshare.35468980](https://doi.org/10.6084/m9.figshare.35468980)
+https://github.com/tanish88f/stock-bond-hedge-horizon
 
-To cite this release of the code: [doi.org/10.6084/m9.figshare.35468983](https://doi.org/10.6084/m9.figshare.35468983). See also
+DOIs are reserved for the paper (10.6084/m9.figshare.35468980) and the code (10.6084/m9.figshare.35468983). They are not active yet,
+so please cite this repository for now. See also
 [CITATION.cff](CITATION.cff).
 
 ---
