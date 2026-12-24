@@ -242,7 +242,11 @@ def tables(cov, test, d, sim):
 
     rows = [r"\begin{tabular}{lcc}\toprule", r"Simulated data & Clustering kept & Gaussian null\\\midrule"]
     for k, v in sim["test"]["rejection_rate_at_5_percent"].items():
-        rows.append(f"{k[0].upper() + k[1:]} & {100 * v['wild']:.1f}" + r"\% & " + f"{100 * v['gaussian']:.1f}" + r"\%\\")
+                rows.append(f"{k[0].upper() + k[1:]} & {100 * v['wild']:.1f}" + r"\% & " + f"{100 * v['gaussian']:.1f}" + r"\%\\")
+    v = json.loads((RES / "leverage_size.json").read_text(encoding="utf-8"))["rejection_rate_at_5_percent"]
+    rows.insert(4, "No effect, clustering with leverage & " + f"{100 * v['wild']:.1f}" + r"\% & "
+                + f"{100 * v['gaussian']:.1f}" + r"\%\\")
+
     write("size.tex", rows + [r"\bottomrule\end{tabular}"])
 
     rows = [r"\begin{tabular}{lccc}\toprule", r"Market & Lowest & Highest & Range in 5 years\\\midrule"]

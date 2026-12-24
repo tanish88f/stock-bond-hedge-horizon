@@ -1,4 +1,4 @@
-\begin{thebibliography}{11}
+\begin{thebibliography}{13}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,12 +11,14 @@ Lieven Baele, Geert Bekaert, and Koen Inghelbrecht.
 \newblock The determinants of stock and bond return comovements.
 \newblock \emph{Review of Financial Studies}, 23\penalty0 (6):\penalty0
   2374--2428, 2010.
+\newblock \doi{10.1093/rfs/hhq014}.
 
 \bibitem[Campbell and Viceira(2005)]{CampbellViceira2005}
 John~Y. Campbell and Luis~M. Viceira.
 \newblock The term structure of the risk--return trade-off.
 \newblock \emph{Financial Analysts Journal}, 61\penalty0 (1):\penalty0 34--44,
   2005.
+\newblock \doi{10.2469/faj.v61.n1.2682}.
 
 \bibitem[Campbell et~al.(2017)Campbell, Sunderam, and
   Viceira]{CampbellSunderamViceira2017}
@@ -25,6 +27,7 @@ John~Y. Campbell, Adi Sunderam, and Luis~M. Viceira.
   bonds.
 \newblock \emph{Critical Finance Review}, 6\penalty0 (2):\penalty0 263--301,
   2017.
+\newblock \doi{10.1561/104.00000043}.
 
 \bibitem[Chen et~al.(2004)Chen, Lee, and Shrestha]{ChenLeeShrestha2004}
 Sheng-Syan Chen, Cheng-few Lee, and Keshab Shrestha.
@@ -33,6 +36,7 @@ Sheng-Syan Chen, Cheng-few Lee, and Keshab Shrestha.
   ratios.
 \newblock \emph{Journal of Futures Markets}, 24\penalty0 (4):\penalty0
   359--386, 2004.
+\newblock \doi{10.1002/fut.10121}.
 
 \bibitem[Connolly et~al.(2005)Connolly, Stivers, and
   Sun]{ConnollyStiversSun2005}
@@ -40,6 +44,14 @@ Robert Connolly, Chris Stivers, and Licheng Sun.
 \newblock Stock market uncertainty and the stock--bond return relation.
 \newblock \emph{Journal of Financial and Quantitative Analysis}, 40\penalty0
   (1):\penalty0 161--194, 2005.
+\newblock \doi{10.1017/s0022109000001782}.
+
+\bibitem[Davidson and Flachaire(2008)]{DavidsonFlachaire2008}
+Russell Davidson and Emmanuel Flachaire.
+\newblock The wild bootstrap, tamed at last.
+\newblock \emph{Journal of Econometrics}, 146\penalty0 (1):\penalty0 162--169,
+  2008.
+\newblock \doi{10.1016/j.jeconom.2008.08.003}.
 
 \bibitem[Hannan(1970)]{Hannan1970}
 E.~J. Hannan.
@@ -52,17 +64,27 @@ Nicholas~M. Kiefer and Timothy~J. Vogelsang.
   tests.
 \newblock \emph{Econometric Theory}, 21\penalty0 (6):\penalty0 1130--1164,
   2005.
+\newblock \doi{10.1017/s0266466605050565}.
 
 \bibitem[Kim(2006)]{Kim2006}
 Jae~H. Kim.
 \newblock Wild bootstrapping variance ratio tests.
 \newblock \emph{Economics Letters}, 92\penalty0 (1):\penalty0 38--43, 2006.
+\newblock \doi{10.1016/j.econlet.2006.01.007}.
 
 \bibitem[K{\"u}nsch(1989)]{Kunsch1989}
 Hans~R. K{\"u}nsch.
 \newblock The jackknife and the bootstrap for general stationary observations.
 \newblock \emph{Annals of Statistics}, 17\penalty0 (3):\penalty0 1217--1241,
   1989.
+\newblock \doi{10.1214/aos/1176347265}.
+
+\bibitem[Levhari and Levy(1977)]{LevhariLevy1977}
+David Levhari and Haim Levy.
+\newblock The capital asset pricing model and the investment horizon.
+\newblock \emph{Review of Economics and Statistics}, 59\penalty0 (1):\penalty0
+  92--104, 1977.
+\newblock \doi{10.2307/1924908}.
 
 \bibitem[Lo and MacKinlay(1988)]{LoMacKinlay1988}
 Andrew~W. Lo and A.~Craig MacKinlay.
@@ -70,11 +92,13 @@ Andrew~W. Lo and A.~Craig MacKinlay.
   simple specification test.
 \newblock \emph{Review of Financial Studies}, 1\penalty0 (1):\penalty0 41--66,
   1988.
+\newblock \doi{10.1093/rfs/1.1.41}.
 
 \bibitem[Newey and West(1987)]{NeweyWest1987}
 Whitney~K. Newey and Kenneth~D. West.
 \newblock A simple, positive semi-definite, heteroskedasticity and
   autocorrelation consistent covariance matrix.
 \newblock \emph{Econometrica}, 55\penalty0 (3):\penalty0 703--708, 1987.
+\newblock \doi{10.2307/1913610}.
 
 \end{thebibliography}

@@ -32,7 +32,8 @@ day and the whole pattern of volatility, and they remove all serial correlation.
 | | Result |
 |---|---|
 | Proposition 1 | For a fixed horizon the estimate improves with more data. If the horizon grows with the window, it never settles. |
-| Proposition 2 | When the reporting rule is met, a hedge ratio wrong by 1.5 or more looks right with at most the stated probability. |
+| Proposition 2 | The chance that the reporting rule is met and a ratio wrong by 1.5 or more still looks right is at most the miss rate of the error band. |
+| Proposition 3 | The sign test has exact size when reversing the signs of any days leaves the law of the returns unchanged. |
 
 ## What the data show
 
@@ -46,8 +47,10 @@ day and the whole pattern of volatility, and they remove all serial correlation.
 | Japan | +0.03 | 0.30 | 0.19 |
 
 - In simulations with clustered volatility and no effect, the usual Gaussian test rejects 14% of the time at a
-  nominal 5%. The sign-flip test rejects 5%.
-- Longer windows do not solve the problem. The one-day ratio itself typically moves by 1 to 2 within five years.
+    nominal 5%. The sign-flip test rejects 5%. When volatility also reacts more to falls than to rises, the figures
+  are 18% and 6% ([analysis/leverage_size.py](analysis/leverage_size.py)).
+- Longer windows do not solve the problem. One-year estimates of the one-day ratio typically range over 1 to 2
+  within five years; estimation noise alone gives about 0.6 in simulation.
 
 ## Limits
 
@@ -67,6 +70,7 @@ python -m pytest                       # a few seconds
 python plots.py                        # the figures and the paper's tables
 python analysis/simulation.py          # size, power and coverage, about 4 minutes
 python analysis/frontier_map.py        # simulated references for the first figure, under a minute
+python analysis/leverage_size.py       # size when volatility reacts to the sign of returns, under a minute
 ```
 
 The market results need daily prices, which I cannot redistribute.
@@ -96,6 +100,7 @@ ok = reportable(len(x), se)
 | Horizon test | `analysis/horizon_test.py` | `results/horizon_test.csv` |
 | Size, power and coverage | `analysis/simulation.py` | `results/simulation.json` |
 | Movement of the one-day ratio | `plots.py` | `results/drift.csv` |
+| Size with a leverage effect | `analysis/leverage_size.py` | `results/leverage_size.json` |
 | Simulated error map and noise-only range | `analysis/frontier_map.py` | `results/frontier_map.csv`, `results/noise_range.csv` |
 
 ## What's here

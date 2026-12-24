@@ -1,0 +1,9 @@
+{
+  "days": 2500,
+  "simulations": 400,
+  "seed": 11,
+  "rejection_rate_at_5_percent": {
+    "wild": 0.0625,
+    "gaussian": 0.18
+  }
+}

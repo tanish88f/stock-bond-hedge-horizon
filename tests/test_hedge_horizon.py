@@ -79,6 +79,11 @@ def test_saved_results_support_the_headline():
     assert (c[(c.window == 252) & (c.h >= 60)].share == 0).all()
 
 
+def test_saved_leverage_size():
+    r = json.loads((RES / "leverage_size.json").read_text(encoding="utf-8"))["rejection_rate_at_5_percent"]
+    assert r["wild"] < 0.08 < r["gaussian"]
+
+
 def test_saved_simulation():
     r = json.loads((RES / "simulation.json").read_text(encoding="utf-8"))["test"]["rejection_rate_at_5_percent"]
     assert r["no effect, clustering"]["wild"] < 0.08 < r["no effect, clustering"]["gaussian"]

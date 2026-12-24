@@ -12,12 +12,12 @@
 \maketitle
 
 \begin{abstract}
-Hedge ratios are usually estimated from daily returns and then used for holding periods of weeks or months. That
-is right only if the ratio does not depend on the horizon. I ask two questions about stocks and government bonds in six
+A hedge ratio estimated from daily returns is often used for a holding period of weeks or months. Is that right? It
+is right if the ratio does not depend on the horizon. I ask two questions about stocks and government bonds in six
 markets: how much data does it take to say anything about a longer horizon, and does the ratio in fact change? With
 one year of daily data, a 20-day ratio can be stated to within $0.75$ in 18\% of windows on average across markets, and a 60-day or 126-day ratio
-never. Reaching 20 days in nearly every window takes ten years of data, but the one-day ratio itself typically moves by $1$ to $2$ within
-five years. On the second question, the 20-day ratio is above the one-day ratio in all six markets. A test
+never. Reaching 20 days in nearly every window takes ten years of data. But one-year estimates of the one-day ratio
+typically range over $1$ to $2$ within five years, well above the $0.6$ that estimation noise alone gives in simulation. On the second question, the 20-day ratio is above the one-day ratio in all six markets. A test
 that ignores volatility clustering finds this significant in three of them. A test that keeps the
 clustering finds it significant in none, with the United States closest at $p=0.053$. Simulations confirm that the first test rejects far too
 often. The practical advice is to report one-day ratios with their error bands, and to treat a claimed horizon effect as unproven
@@ -30,9 +30,14 @@ hedge ratio; investment horizon; stock--bond correlation; long-run covariance; w
 
 \section{Introduction}
 
+Can one take the hedge ratio computed from daily returns and use it for a month? With one year of data the answer
+is that nobody can tell: the data support a one-day ratio in most windows and a 20-day ratio in few. With the whole
+sample the 20-day ratio is higher in all six markets studied here, but by no more than changing volatility can produce.
+
 A desk holding stocks for a month and hedging with bonds needs the coefficient of monthly stock returns on monthly
 bond returns. It usually has the daily one. The two agree when returns are serially uncorrelated, and also
-in some other cases, but there is no general reason for them to agree. This is the hedging version of the variance-ratio question of
+in some other cases, but there is no general reason for them to agree. That regression betas depend on the return
+interval has long been discussed \citep{LevhariLevy1977}. This is the hedging version of the variance-ratio question of
 \citet{LoMacKinlay1988}, and it has been studied at length for futures, where hedge ratios rise with the horizon \citep{ChenLeeShrestha2004}. For stocks and
 bonds most work concerns how the comovement changes over time \citep{ConnollyStiversSun2005,BaeleBekaertInghelbrecht2010,CampbellSunderamViceira2017} or how risk depends on
 the horizon of a long-term investor \citep{CampbellViceira2005}.
@@ -41,8 +46,10 @@ This paper asks two questions. When can a window of daily data support a stateme
 in fact depend on the horizon?
 
 \paragraph{What is proved.}
-Proposition~\ref{prop:frontier} separates two cases. For a fixed horizon the estimate improves with more data. If the horizon grows in proportion to the
-window, the estimate never settles, however long the window is. Proposition~\ref{prop:rule} says what a simple reporting rule protects against.
+Proposition~\ref{prop:frontier} separates two cases. For a fixed horizon the estimate improves with more data. If the horizon grows in proportion to the window, the estimate never settles, however long the window is. Proposition~\ref{prop:rule} says what a simple
+reporting rule protects against. Proposition~\ref{prop:sign} says when the test used here has exact size. The three rest
+on standard tools: fixed-bandwidth asymptotics \citep{KieferVogelsang2005}, a triangle inequality and randomization by
+random signs \citep{DavidsonFlachaire2008}. Their use here is to fix what one window can and cannot say.
 
 \paragraph{What the data show.}
 Figs.~\ref{fig:frontier} and~\ref{fig:summary} give the main results. One year of data supports a one-day ratio in most windows and a 20-day ratio in 18\% of them. The window
@@ -102,17 +109,26 @@ Suppose $r_t$ is a stationary linear process with i.i.d.\ innovations, finite ei
 $(\Sigma_h)_{bb}>0$.
 \begin{enumerate}[nosep,label=(\alph*)]
 \item For fixed $h$, $\sqrt W(\hat\beta_h-\beta_h)$ converges to a centered normal law.
-\item Suppose the partial sums also obey a functional central limit theorem with nonsingular long-run covariance. If $h/W\to b\in(0,1]$, then $\hat\beta_h$ converges in law to a random variable that is not
-constant. More data does not help if the horizon grows with it.
+\item Suppose the partial sums also obey a functional central limit theorem with nonsingular long-run covariance
+$\Omega$. If $h/W\to b\in(0,1]$, then $\hat\beta_h$ converges in law to a random variable that is not constant and is
+symmetric about the long-run ratio $\beta_\infty=\Omega_{eb}/\Omega_{bb}$. More data does not help if the horizon grows with it.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 (a) Sample autocovariances at finitely many lags are jointly asymptotically normal at rate $\sqrt W$ under these conditions \citep[Ch.~4]{Hannan1970}.
 $\hat\Sigma_h$ is a fixed linear combination of them, and $\beta_h$ is a smooth function of $\Sigma_h$ where $(\Sigma_h)_{bb}>0$. The delta method gives
 the result. (b) $\hat\Sigma_h$ is the Bartlett estimator with bandwidth proportional to the sample size. By \citet{KieferVogelsang2005} it converges in law to
-$\Lambda Q_b\Lambda^\top$, where $\Lambda\Lambda^\top$ is the long-run covariance and $Q_b$ is a random matrix that is positive definite with probability one.
-The limit of $\hat\beta_h$ is the ratio of two of its entries, which is not constant because the off-diagonal entry of $Q_b$ given its diagonal is not.
+$\Lambda Q_b\Lambda^\top$, where $\Lambda\Lambda^\top=\Omega$ and $Q_b$ is a random quadratic functional of a
+two-dimensional Brownian bridge, positive definite with probability one. A rotation of the bridge leaves the law of $Q_b$
+unchanged, so one may order the returns as (bond, stock) and take $\Lambda$ lower triangular. The limit of $\hat\beta_h$ is
+then $\beta_\infty+c\,Q_{12}/Q_{11}$ with a constant $c>0$. Reversing the sign of the second component of the bridge
+reverses $Q_{12}$ and keeps $Q_{11}$, which gives the symmetry. And $Q_{12}$ is not identically zero: a rotation by
+$45^\circ$ shows that it has the law of $(Q_{22}-Q_{11})/2$, the difference of two independent, identically distributed
+and non-constant variables.
 \end{proof}
+
+Part (a) and part (b) assume i.i.d.\ innovations, which excludes volatility clustering of the GARCH kind. The test of
+Section~\ref{sec:test} does not use them.
 
 The scale that matters is the number of non-overlapping $h$-day blocks, $W/h$ (Fig.~\ref{fig:frontier}(a)). One year holds 12 blocks of 20 days, four of 60 and two of 126.
 
@@ -129,7 +145,9 @@ is at most $\alpha$.
 On that event $2s\le g^*$, so $|\hat\beta_h-\beta_h|\ge|\beta^u-\beta_h|-|\beta^u-\hat\beta_h|\ge 2g^*-2s\ge2s$.
 \end{proof}
 
-\noindent The guarantee starts at errors of $1.5$. For an error of exactly $0.75$ it says nothing.
+\noindent The guarantee starts at errors of $1.5$. For an error of exactly $0.75$ it says nothing. The bound is on the
+joint event over all samples, not on the windows that pass, and $\alpha$ is the miss rate of the two-standard-error
+band, which is between $4\%$ and $11\%$ in the simulations of Section~\ref{sec:windows}.
 
 \section{Data}
 
@@ -147,7 +165,8 @@ Every quarter I take the trailing window, estimate the ratios and apply the rule
 \input{tables/windows}
 \end{table}
 
-One year supports the one-day ratio most of the time in five markets, and 20 days rarely. It supports 60 and 126 days never, since it holds too few blocks. Five years
+One year supports the one-day ratio most of the time in five markets, and 20 days in fewer than half of the windows
+in every market. It supports 60 and 126 days never, since it holds too few blocks. Five years
 support 20 days in most windows outside Japan and Canada. For 126 days ten years are often not enough. Simulated data with
 clustered volatility and heavy tails show that the two-standard-error band is close to its nominal coverage, from 89.5\% to 95.5\% over these windows and horizons.
 
@@ -175,12 +194,29 @@ returns would suggest. I therefore draw null samples by multiplying both returns
 $e_tb_t$ of every day and the whole pattern of volatility unchanged, and removes all serial correlation. For comparison I repeat the test with independent Gaussian draws that have the same daily covariance. The
 family-wise $p$-value uses the largest of the three gaps in null standard deviations, with 4{,}000 draws.
 
+\begin{proposition}[When the sign test is exact]\label{prop:sign}
+Suppose the law of $(r_1,\dots,r_n)$ is unchanged when both returns are reversed in sign on any set of days. Let $T$ be
+any statistic of the returns and $s^{(1)},\dots,s^{(R)}$ independent vectors of fair random signs. Then
+$p=\bigl(1+\#\{k:T(s^{(k)}r)\ge T(r)\}\bigr)/(R+1)$ satisfies $\Prob(p\le\alpha)\le\alpha$ for every $\alpha$.
+\end{proposition}
+\begin{proof}
+The sign changes form a finite group under which the law is invariant, so $T(r),T(s^{(1)}r),\dots,T(s^{(R)}r)$ are
+exchangeable.
+\end{proof}
+
+\noindent Volatility clustering of the symmetric GARCH kind with symmetric shocks satisfies the hypothesis, since
+tomorrow's variance does not change when today's signs do. Volatility that rises more after a fall than after a rise
+does not satisfy it. The test run here also differs from the proposition in two small ways: it removes the sample mean
+before the signs are drawn and takes the null standard deviations from the draws. Its size is therefore measured, in
+Table~\ref{tab:size}.
+
 \begin{table}[t]\centering\small
 \caption{Rejection rates of the two tests at a nominal 5\% in 400 simulated samples of 2{,}500 days. The clustered data are GARCH(1,1) with Student-$t$ shocks. The standard error at a rate of 5\% is 1.1\%.}\label{tab:size}
 \input{tables/size}
 \end{table}
 
-Table~\ref{tab:size} shows why the null matters. When volatility clusters and there is no effect, the Gaussian test rejects 14\% of the time and the sign test 5\%. The
+Table~\ref{tab:size} shows why the null matters. When volatility clusters and there is no effect, the Gaussian test rejects 14\% of the time and the sign test 5\%.
+When volatility also reacts more to falls than to rises, the figures are 18\% and 6\%. The
 sign test is not strong: it finds a 20-day gap of $0.45$ in 45\% of samples of this length and a gap of $0.90$ in 92\%.
 
 \begin{table*}[t]\centering\small
@@ -203,7 +239,7 @@ United States, the United Kingdom and Canada, with family-wise $p$-values from $
 
 Two things were wrong. The change of rule came after the data. And none of its four null constructions kept the days on which stocks and bonds are volatile together. One drew Gaussian returns, and the other
 three shifted, reshuffled or simulated the two series separately. Those days are where much of the noise in the gaps comes from. The same three markets
-pass here with the Gaussian null and fail with the sign null, so the missing feature is enough to explain the earlier result. A second battery passed in all six markets, but in every one the
+pass here with the Gaussian null and fail with the sign null, so the missing feature can explain the earlier result. A second battery passed in all six markets, but in every one the
 smallest $p$-value came from a statistic that measures how much the stock--bond correlation varies from year to year. That variation is real and well known. It is not about the horizon.
 
 \section{Advice and limits}
