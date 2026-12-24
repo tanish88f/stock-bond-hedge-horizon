@@ -5,12 +5,18 @@ asks how much data it takes to say anything about a longer horizon, and whether 
 the horizon. In six markets, one year of data almost never supports a horizon beyond a day, and the apparent
 change is within the noise once volatility clustering is allowed for.
 
-![Three panels. a: share of data windows that can support a hedge ratio, falling from 82% at one day to zero at 60 days with one year of data. b: the one-day U.S. hedge ratio in one-year windows, moving between −2.4 and +0.5. c: the 20-day minus the one-day ratio in six markets against the range expected if there is no effect. No market is significant after adjustment.](figures/summary.png)
+![Three panels. a: a one-year window cut into blocks of 1, 20, 60 and 126 days; only the first two give ten or more blocks. b: a map of the standard error of the hedge ratio over window length and horizon, with the data marked. c: the longer the span, the further the one-day ratio moves, well beyond what noise alone gives.](figures/frontier.png)
 
-**a:** a window supports a horizon when it holds at least ten blocks of that length and pins the ratio down
-to within 0.75. **b:** the ratio itself moves, so longer windows bring their own error. **c:** the 20-day ratio is
-above the one-day ratio in every market, but each gap is about as large as noise alone can produce. The p-values
-allow for testing three horizons.
+**a:** one year holds 12 blocks of 20 days and only 4 of 60. **b:** colour is twice the standard error in simulated data,
+circles are the real markets, and the number in each circle is the percentage of windows that pass. A window passes when it
+holds at least ten blocks and pins the ratio down to within 0.75. **c:** a longer window has less noise, but the ratio moves
+inside it.
+
+![Two panels. a: share of data windows that pass, by horizon and window length. b: for six markets, the gap between the longer-horizon and one-day hedge ratios against the range expected if there is no effect. No market is significant after adjustment.](figures/summary.png)
+
+**a:** with one year of data the share falls from 82% at one day to zero at 60 days. **b:** the 20-day ratio is above the
+one-day ratio in every market, but each gap is about as large as noise alone can produce. The p-values allow for testing
+three horizons.
 
 The paper is [paper/main.pdf](paper/main.pdf). It has not been peer reviewed.
 
@@ -60,6 +66,7 @@ pip install -r requirements.txt
 python -m pytest                       # a few seconds
 python plots.py                        # the figures and the paper's tables
 python analysis/simulation.py          # size, power and coverage, about 4 minutes
+python analysis/frontier_map.py        # simulated references for the first figure, under a minute
 ```
 
 The market results need daily prices, which I cannot redistribute.
@@ -89,6 +96,7 @@ ok = reportable(len(x), se)
 | Horizon test | `analysis/horizon_test.py` | `results/horizon_test.csv` |
 | Size, power and coverage | `analysis/simulation.py` | `results/simulation.json` |
 | Movement of the one-day ratio | `plots.py` | `results/drift.csv` |
+| Simulated error map and noise-only range | `analysis/frontier_map.py` | `results/frontier_map.csv`, `results/noise_range.csv` |
 
 ## What's here
 

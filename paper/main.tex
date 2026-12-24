@@ -45,7 +45,7 @@ Proposition~\ref{prop:frontier} separates two cases. For a fixed horizon the est
 window, the estimate never settles, however long the window is. Proposition~\ref{prop:rule} says what a simple reporting rule protects against.
 
 \paragraph{What the data show.}
-Fig.~\ref{fig:summary} gives the main results. One year of data supports a one-day ratio in most windows and a 20-day ratio in 18\% of them. The window
+Figs.~\ref{fig:frontier} and~\ref{fig:summary} give the main results. One year of data supports a one-day ratio in most windows and a 20-day ratio in 18\% of them. The window
 that is long enough for 60 days averages over a ratio that has moved by more than the precision it buys. And the gap between the 20-day and the one-day ratio,
 positive in every market, is about as large as volatility clustering alone can produce.
 
@@ -54,10 +54,25 @@ An earlier version of this work reported a horizon effect well above the noise. 
 went wrong.
 
 \begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/frontier.pdf}
+\caption{What one window can see. (a) A one-year window cut into non-overlapping $h$-day blocks, to scale; hatched days are left over. Horizons with fewer
+than ten blocks are in orange. (b) Colour: twice the sampling standard deviation of $\hat\beta_h$ across 400 simulated samples with clustered volatility
+and no horizon effect (the model of Section~\ref{sec:test}), with its $0.75$ contour. The dashed line $h=W/10$ is the ten-block limit. Circles are the
+data: the colour is twice the bootstrap standard error from actual windows (median over windows, then over markets), and the number is the percentage of
+windows that pass the rule, averaged over markets with enough data. (c) Blue: highest minus lowest one-year, one-day ratio inside a span of the given
+length, the median over spans for each market (thin) and the median of those over markets (thick); Japan has no ten-year span. These ranges include
+estimation error. Grey: the same range in simulations with a constant true ratio, median and 5th to 95th percentile over 400 histories. The simulated
+one-year, one-day standard error is about a fifth below the median in the data, so the grey band is, if anything, low. Dashed with squares: twice the median
+bootstrap standard error of the 20-day and 60-day ratios from windows of that length.}
+\label{fig:frontier}
+\end{figure*}
+
+\begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/summary.pdf}
-\caption{The main results. (a) Share of rolling windows that can support a statement about each horizon, by window length, averaged over markets with enough data. (b)
-The one-day hedge ratio of U.S.\ stocks to Treasury bonds in one-year windows, with a band of two standard errors each way. (c) The 20-day minus the one-day ratio over the full samples (orange),
-the central 95\% of its distribution when there is no effect and volatility clusters (grey), and the $p$-value adjusted for three horizons.}
+\caption{The main results. (a) Share of rolling windows that can support a statement about each horizon, by window length, averaged over markets with
+enough data. (b) The gap between the $h$-day and the one-day hedge ratio over the full sample (orange) and over each half of it (triangles). The grey bar
+is $\pm1.96$ standard deviations of the full-sample gap when there is no effect and volatility clusters; it does not apply to the noisier half samples.
+The $p$-value is for the full sample, adjusted for three horizons.}
 \label{fig:summary}
 \end{figure*}
 
@@ -99,7 +114,7 @@ $\Lambda Q_b\Lambda^\top$, where $\Lambda\Lambda^\top$ is the long-run covarianc
 The limit of $\hat\beta_h$ is the ratio of two of its entries, which is not constant because the off-diagonal entry of $Q_b$ given its diagonal is not.
 \end{proof}
 
-The scale that matters is the number of non-overlapping $h$-day blocks, $W/h$. One year holds 12 blocks of 20 days, four of 60 and two of 126.
+The scale that matters is the number of non-overlapping $h$-day blocks, $W/h$ (Fig.~\ref{fig:frontier}(a)). One year holds 12 blocks of 20 days, four of 60 and two of 126.
 
 \subsection{A reporting rule}
 I call the window \emph{able to support} horizon $h$ when it holds at least 10 blocks and twice the bootstrap standard error
@@ -138,7 +153,7 @@ clustered volatility and heavy tails show that the two-standard-error band is cl
 
 Longer windows bring a different problem. Table~\ref{tab:drift} and Fig.~\ref{fig:rolling} show how much the one-day ratio itself moves. In the United States it was
 $-2.4$ in the year to December 2020 and $+0.4$ in the year to December 2022. Within a typical five-year span it moves by $1.8$. So the window that is long enough to estimate the
-60-day ratio averages over values that differ by more than the precision it was lengthened to achieve. No choice of window avoids both problems.
+60-day ratio averages over values that differ by more than the precision it was lengthened to achieve. No choice of window avoids both problems (Fig.~\ref{fig:frontier}(c)).
 
 \begin{table}[t]\centering\small
 \caption{One-day hedge ratio from one-year windows: extremes, and the median over five-year spans of highest minus lowest. Part of each range is estimation error.}\label{tab:drift}
@@ -147,7 +162,7 @@ $-2.4$ in the year to December 2020 and $+0.4$ in the year to December 2022. Wit
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/rolling.pdf}
-\caption{One-day hedge ratios from one-year windows in six markets. Bands are two bootstrap standard errors each way.}\label{fig:rolling}
+\caption{One-day hedge ratios in six markets from one-year windows (blue) and five-year windows (dark orange), by the last day of the window. Bands are two bootstrap standard errors each way.}\label{fig:rolling}
 \end{figure*}
 
 \section{Does the ratio depend on the horizon?}\label{sec:test}
@@ -173,7 +188,7 @@ sign test is not strong: it finds a 20-day gap of $0.45$ in 45\% of samples of t
 \input{tables/test}
 \end{table*}
 
-Table~\ref{tab:test} and Fig.~\ref{fig:summary}(c) give the result. With the Gaussian null the effect is significant at 5\% in the United States, the United Kingdom and Canada. With clustering kept it is significant in none of the six
+Table~\ref{tab:test} and Fig.~\ref{fig:summary}(b) give the result. With the Gaussian null the effect is significant at 5\% in the United States, the United Kingdom and Canada. With clustering kept it is significant in none of the six
 markets. In the United States the 20-day gap alone has $p=0.025$, and $0.053$ after allowing for three horizons. It is of similar size in both halves of that sample ($0.54$ and $0.32$),
 and the second half alone is far from significant ($p=0.35$).
 
