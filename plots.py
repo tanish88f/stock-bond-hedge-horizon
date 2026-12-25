@@ -185,7 +185,7 @@ def summary(cov, test):
                Line2D([], [], marker=">", ls="none", mfc="white", mec=BLUES[2], ms=3.8, label="second half")]
     fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.0, 1.0), ncol=3, handletextpad=.2,
                columnspacing=.8, fontsize=6.8, borderaxespad=.1)
-    save(fig, "summary", FIG, ROOT / "figures/summary.png")
+    save(fig, "summary", FIG)
 
 
 def rolling(w):
@@ -210,7 +210,7 @@ def rolling(w):
     handles = [Line2D([], [], color=BLUES[2], lw=1.2, label="one-year windows"),
                Line2D([], [], color=RUSTS[3], lw=1.8, label="five-year windows")]
     fig.legend(handles=handles, loc="upper center", ncol=2, borderaxespad=.1)
-    save(fig, "rolling", FIG, ROOT / "figures/rolling.png")
+    save(fig, "rolling", FIG)
 
 
 def write(name, lines):
@@ -219,6 +219,16 @@ def write(name, lines):
 
 
 def tables(cov, test, d, sim):
+    bound = pd.read_csv(RES / "first_order_bound.csv").set_index("market")
+    rows = [r"\begin{tabular}{@{}lccccccc@{}}\toprule",
+            r" & & & \multicolumn{2}{c}{Random signs} & 20-day & \multicolumn{2}{c}{Limit}\\\cmidrule(lr){4-5}\cmidrule(l){7-8}",
+            r"Market & $\sigma_u/\sigma_b$ & $\hat\rho$ & median & 95th & gap & 20 d. & long\\\midrule"]
+    for m in MARKETS:
+        r = bound.loc[m]
+        rows.append(f"{m} & {r.sigma_ratio:.2f} & {r.rho:.3f} & {r.noise_median:.3f} & {r.noise_q95:.3f} & ${r.gap_20:+.2f}$ & "
+                    f"{r.bound_20:.2f} & {r.bound_long_run:.2f}" + r"\\")
+    write("bound.tex", rows + [r"\bottomrule\end{tabular}"])
+
     rows = [r"\begin{tabular}{@{}lrrrrrrr@{}}\toprule", "Window & $h$ & US & UK & Ger. & Can. & Aus. & Jap." + r"\\\midrule"]
     for w, name in YEARS.items():
         for k, h in enumerate(HOR[:3] if w < 1260 else HOR):

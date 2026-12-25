@@ -1,9 +1,10 @@
 """How often does a window of daily data support a statement about each hedge horizon?
 
 Every quarter, take the trailing window, estimate the hedge ratios with a block bootstrap, and apply the
-reporting rule. Writes results/windows.csv, results/full_sample.csv and results/coverage_by_horizon.csv.
-Run: python analysis/windows.py  (needs the prices; about a minute)
+reporting rule. Writes results/windows.csv, results/coverage_by_horizon.csv and results/full_sample.csv, which also
+keeps the Japanese ratios with the two bad prices left in. Run: python analysis/windows.py  (needs the prices)
 """
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -42,7 +43,14 @@ def main():
         for k, h in enumerate(HORIZONS):
             full.append(dict(market=market, start=str(r.index[0].date()), end=str(r.index[-1].date()), days=len(x),
                              h=h, beta=horizon_beta(x)[k], se=d[:, k].std(ddof=1), lo=lo[k], hi=hi[k]))
-    with ThreadPoolExecutor(2) as ex:
+    r = returns("Japan", clean=False)
+    x = r.to_numpy()
+    d = block_bootstrap(x, 2000, seed=1)
+    lo, hi = np.percentile(d, [2.5, 97.5], axis=0)
+    for k, h in enumerate(HORIZONS):
+        full.append(dict(market="Japan (bad prices kept)", start=str(r.index[0].date()), end=str(r.index[-1].date()),
+                         days=len(x), h=h, beta=horizon_beta(x)[k], se=d[:, k].std(ddof=1), lo=lo[k], hi=hi[k]))
+    with ThreadPoolExecutor(int(os.environ.get("WORKERS", "1"))) as ex:
         rows = [q for part in ex.map(one, jobs) for q in part]
     out = ROOT / "results"
     df = pd.DataFrame(rows)

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the paper and the software release."
 title: "How Far Ahead Can One Year of Data See? The Horizon of the Stock-Bond Hedge Ratio in Six Markets"
 type: software
-version: "2.1"
+version: "3.0"
 authors:
   - given-names: "Tanish"
     family-names: "Singh"
@@ -16,9 +16,11 @@ keywords:
   - stock-bond correlation
   - wild bootstrap
   - volatility clustering
+  - predictability
 abstract: >-
-  Code, saved results and paper on how much daily data is needed to estimate a stock-bond hedge ratio at
-  longer horizons, and whether the ratio depends on the horizon once volatility clustering is allowed for.
+  Code, saved results, Lean proofs and paper on how much daily data is needed to estimate a stock-bond hedge
+  ratio at longer horizons, whether the ratio depends on the horizon once volatility clustering is allowed for,
+  and how far a first-order model with a given predictability can move it.
 # reserved, not active yet: doi: "10.6084/m9.figshare.35468983"
 preferred-citation:
   type: article

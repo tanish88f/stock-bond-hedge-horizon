@@ -1,4 +1,4 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{14}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -100,5 +100,12 @@ Whitney~K. Newey and Kenneth~D. West.
   autocorrelation consistent covariance matrix.
 \newblock \emph{Econometrica}, 55\penalty0 (3):\penalty0 703--708, 1987.
 \newblock \doi{10.2307/1913610}.
+
+\bibitem[Singh(2026)]{Singh2026}
+Tanish Singh.
+\newblock Zero-frequency geometry as a hidden dimension of systemic risk: A
+  theorem and a failed test.
+\newblock Companion working paper by the same author, version 2.0,
+  \url{https://github.com/tanish88f/zero-frequency-geometry}, 2026.
 
 \end{thebibliography}

@@ -8,7 +8,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
-from hedge_horizon import HORIZONS, block_bootstrap, horizon_beta, reportable  # noqa: E402
+from hedge_horizon import HORIZONS, block_bootstrap, gap_bound, horizon_beta, predictability, reportable  # noqa: E402
 from simulation import reject, simulate, truth  # noqa: E402
 
 RES = ROOT / "results"
@@ -87,3 +87,42 @@ def test_saved_leverage_size():
 def test_saved_simulation():
     r = json.loads((RES / "simulation.json").read_text(encoding="utf-8"))["test"]["rejection_rate_at_5_percent"]
     assert r["no effect, clustering"]["wild"] < 0.08 < r["no effect, clustering"]["gaussian"]
+
+
+def test_first_order_limit_holds_for_random_models():
+    rng = np.random.default_rng(9)
+    for _ in range(300):
+        L = rng.standard_normal((2, 2))
+        G = L @ L.T + 0.1 * np.eye(2)                       # same-day covariance
+        w, V = np.linalg.eigh(G)
+        root, iroot = V * np.sqrt(w) @ V.T, V / np.sqrt(w) @ V.T
+        K = rng.standard_normal((2, 2))
+        rho = rng.uniform(0.05, 0.9)
+        K *= rho / np.linalg.norm(K, 2)                     # predictability rho
+        A = root @ K @ iroot
+        h, lag, sigma = int(rng.integers(2, 60)), G.copy(), G.copy()
+        for l in range(1, h):
+            lag = A @ lag
+            sigma = sigma + (1 - l / h) * (lag + lag.T)     # per-day covariance of h-day sums
+        inv = np.linalg.inv(np.eye(2) - A)
+        S = inv @ (G - A @ G @ A.T) @ inv.T                 # long-run covariance
+        beta_1 = G[0, 1] / G[1, 1]
+        ratio = np.sqrt(G[0, 0] - G[0, 1] ** 2 / G[1, 1]) / np.sqrt(G[1, 1])
+        assert abs(sigma[0, 1] / sigma[1, 1] - beta_1) <= gap_bound(rho, ratio, h) * (1 + 1e-6) + 1e-10
+        assert abs(S[0, 1] / S[1, 1] - beta_1) <= gap_bound(rho, ratio) + 1e-10
+
+
+def test_predictability_of_a_known_model():
+    rng = np.random.default_rng(10)
+    e = rng.standard_normal((200_000, 2))
+    x = np.zeros_like(e)
+    for t in range(1, len(e)):
+        x[t] = x[t - 1] * (0.3, -0.1) + e[t]
+    assert predictability(x) == pytest.approx(0.3, abs=0.01)
+
+
+def test_saved_first_order_limits():
+    b = pd.read_csv(RES / "first_order_bound.csv").set_index("market")
+    over = set(b.index[b.gap_20.abs() > b.bound_20])
+    assert over == {"UK", "Germany"}
+    assert (b.rho[["UK", "Germany"]] <= b.noise_median[["UK", "Germany"]]).all()

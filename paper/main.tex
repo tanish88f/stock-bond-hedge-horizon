@@ -6,22 +6,22 @@
 \title{How Far Ahead Can One Year of Data See?\\ The Horizon of the Stock--Bond Hedge Ratio in Six Markets}
 \author{Tanish Singh}
 \affiliation{Iowa State University\\[3pt]{\normalsize ORCID: \href{https://orcid.org/0009-0004-4755-6169}{0009-0004-4755-6169}\quad \href{mailto:tanish48@proton.me}{tanish48@proton.me}}}
-\date{Working paper, version 2.1, December 2026}
+\date{Working paper, version 3.0, December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A hedge ratio estimated from daily returns is often used for a holding period of weeks or months. Is that right? It
-is right if the ratio does not depend on the horizon. I ask two questions about stocks and government bonds in six
-markets: how much data does it take to say anything about a longer horizon, and does the ratio in fact change? With
-one year of daily data, a 20-day ratio can be stated to within $0.75$ in 18\% of windows on average across markets, and a 60-day or 126-day ratio
-never. Reaching 20 days in nearly every window takes ten years of data. But one-year estimates of the one-day ratio
-typically range over $1$ to $2$ within five years, well above the $0.6$ that estimation noise alone gives in simulation. On the second question, the 20-day ratio is above the one-day ratio in all six markets. A test
-that ignores volatility clustering finds this significant in three of them. A test that keeps the
-clustering finds it significant in none, with the United States closest at $p=0.053$. Simulations confirm that the first test rejects far too
-often. The practical advice is to report one-day ratios with their error bands, and to treat a claimed horizon effect as unproven
-unless the test allows for changing volatility.
+A hedge ratio estimated from daily returns is often used for a holding period of weeks or months. This is right
+if the ratio does not depend on the horizon. For stocks and bonds in six
+markets, I ask how much data a longer horizon needs and whether the ratio changes. With
+one year of daily data, a 20-day ratio can be stated to within $0.75$ in 18\% of windows on average, and a year holds too few
+blocks to judge 60 or 126 days. Outside Japan, ten years support 20 days in nearly every window. But one-year estimates of the one-day ratio
+typically range over $1$ to $2$ within five years, well above the $0.6$ that estimation noise alone gives in simulation. The 20-day ratio is above the one-day ratio in all six markets. Testing 20, 60
+and 126 days together, a test that ignores volatility clustering finds an effect in three markets, and a test that keeps the clustering
+finds one in none, with the United States closest at $p=0.053$. In simulations the first test rejects too often. A first-order autoregression can move the ratio only as far as yesterday's returns predict today's; a check made after the test finds the 20-day gaps of the
+United Kingdom and Germany about twice what the estimated predictability allows such a model, an excess that noise can explain. Report one-day ratios with error bands, and treat a horizon effect as unproven unless the test allows
+for changing volatility.
 \end{abstract}
 \begin{keywords}
 hedge ratio; investment horizon; stock--bond correlation; long-run covariance; wild bootstrap; volatility clustering
@@ -30,9 +30,9 @@ hedge ratio; investment horizon; stock--bond correlation; long-run covariance; w
 
 \section{Introduction}
 
-Can one take the hedge ratio computed from daily returns and use it for a month? With one year of data the answer
-is that nobody can tell: the data support a one-day ratio in most windows and a 20-day ratio in few. With the whole
-sample the 20-day ratio is higher in all six markets studied here, but by no more than changing volatility can produce.
+Can one take the hedge ratio computed from daily returns and use it for a month? With one year of data one usually
+cannot tell: the data support a one-day ratio in most windows and a 20-day ratio in few. With the whole
+sample the 20-day ratio is higher in all six markets studied here, but once three horizons are allowed for, no market shows more than changing volatility can produce.
 
 A desk holding stocks for a month and hedging with bonds needs the coefficient of monthly stock returns on monthly
 bond returns. It usually has the daily one. The two agree when returns are serially uncorrelated, and also
@@ -47,14 +47,17 @@ in fact depend on the horizon?
 
 \paragraph{What is proved.}
 Proposition~\ref{prop:frontier} separates two cases. For a fixed horizon the estimate improves with more data. If the horizon grows in proportion to the window, the estimate never settles, however long the window is. Proposition~\ref{prop:rule} says what a simple
-reporting rule protects against. Proposition~\ref{prop:sign} says when the test used here has exact size. The three rest
+reporting rule protects against. Proposition~\ref{prop:sign} says when a sign test of this kind holds its level. These three rest
 on standard tools: fixed-bandwidth asymptotics \citep{KieferVogelsang2005}, a triangle inequality and randomization by
-random signs \citep{DavidsonFlachaire2008}. Their use here is to fix what one window can and cannot say.
+random signs \citep{DavidsonFlachaire2008}. Proposition~\ref{prop:bound} limits how far a first-order model can move the
+ratio, given the daily covariance and how well yesterday predicts today. It rests on bounds from the companion paper \citep{Singh2026}.
 
 \paragraph{What the data show.}
 Figs.~\ref{fig:frontier} and~\ref{fig:summary} give the main results. One year of data supports a one-day ratio in most windows and a 20-day ratio in 18\% of them. The window
 that is long enough for 60 days averages over a ratio that has moved by more than the precision it buys. And the gap between the 20-day and the one-day ratio,
-positive in every market, is about as large as volatility clustering alone can produce.
+positive in every market, is not significant in any once volatility clustering and the testing of three horizons are allowed for. A post-hoc
+check finds the British and German gaps larger than a one-day memory with the measured covariance and predictability allows, by amounts that noise can
+explain (Section~\ref{sec:bound}).
 
 \paragraph{What this replaces.}
 An earlier version of this work reported a horizon effect well above the noise. Its nulls left out the days on which stocks and bonds are volatile together. Section~\ref{sec:earlier} explains what
@@ -152,7 +155,9 @@ band, which is between $4\%$ and $11\%$ in the simulations of Section~\ref{sec:w
 \section{Data}
 
 The pairs are exchange-traded funds: SPY and IEF for the United States, ISF and IGLT for the United Kingdom, EXS1 and EXX6 for
-Germany, XIU and XGB for Canada, STW and IGB for Australia, and 1306 and 2510 for Japan. Adjusted daily closes come from Yahoo Finance and end in
+Germany, XIU and XGB for Canada, STW and IGB for Australia, and 1306 and 2510 for Japan. The bond funds hold government debt,
+except 2510, which follows the whole Japanese bond market. In a 2026 report by its manager, national government bonds were
+82.5\% of its assets and corporate bonds 7\%. Adjusted daily closes come from Yahoo Finance and end in
 early July 2026. They start between 2002 and 2017. There is one vendor, so vendor errors are possible, and one was found. Yahoo quotes the Japanese equity fund at
 about a tenth of its price on 30 and 31 March 2026. I drop those two days. Kept in, they move the full-sample Japanese one-day ratio from $-0.39$ to $0.06$ and more than double its standard error.
 
@@ -170,9 +175,9 @@ in every market. It supports 60 and 126 days never, since it holds too few block
 support 20 days in most windows outside Japan and Canada. For 126 days ten years are often not enough. Simulated data with
 clustered volatility and heavy tails show that the two-standard-error band is close to its nominal coverage, from 89.5\% to 95.5\% over these windows and horizons.
 
-Longer windows bring a different problem. Table~\ref{tab:drift} and Fig.~\ref{fig:rolling} show how much the one-day ratio itself moves. In the United States it was
-$-2.4$ in the year to December 2020 and $+0.4$ in the year to December 2022. Within a typical five-year span it moves by $1.8$. So the window that is long enough to estimate the
-60-day ratio averages over values that differ by more than the precision it was lengthened to achieve. No choice of window avoids both problems (Fig.~\ref{fig:frontier}(c)).
+Longer windows bring a different problem. Table~\ref{tab:drift} and Fig.~\ref{fig:rolling} show how much the estimated one-day ratio moves. In the United States it was
+$-2.4$ in the year to December 2020 and $+0.4$ in the year to December 2022. Within a typical five-year span the one-year estimates range over $1.8$, far more than noise alone gives (Fig.~\ref{fig:frontier}(c)). So
+the window that is long enough to estimate the 60-day ratio averages over values that differ by more than the precision it was lengthened to achieve. No choice of window avoids both problems (Fig.~\ref{fig:frontier}(c)).
 
 \begin{table}[t]\centering\small
 \caption{One-day hedge ratio from one-year windows: extremes, and the median over five-year spans of highest minus lowest. Part of each range is estimation error.}\label{tab:drift}
@@ -194,7 +199,7 @@ returns would suggest. I therefore draw null samples by multiplying both returns
 $e_tb_t$ of every day and the whole pattern of volatility unchanged, and removes all serial correlation. For comparison I repeat the test with independent Gaussian draws that have the same daily covariance. The
 family-wise $p$-value uses the largest of the three gaps in null standard deviations, with 4{,}000 draws.
 
-\begin{proposition}[When the sign test is exact]\label{prop:sign}
+\begin{proposition}[When the sign test holds its level]\label{prop:sign}
 Suppose the law of $(r_1,\dots,r_n)$ is unchanged when both returns are reversed in sign on any set of days. Let $T$ be
 any statistic of the returns and $s^{(1)},\dots,s^{(R)}$ independent vectors of fair random signs. Then
 $p=\bigl(1+\#\{k:T(s^{(k)}r)\ge T(r)\}\bigr)/(R+1)$ satisfies $\Prob(p\le\alpha)\le\alpha$ for every $\alpha$.
@@ -225,11 +230,59 @@ sign test is not strong: it finds a 20-day gap of $0.45$ in 45\% of samples of t
 \end{table*}
 
 Table~\ref{tab:test} and Fig.~\ref{fig:summary}(b) give the result. With the Gaussian null the effect is significant at 5\% in the United States, the United Kingdom and Canada. With clustering kept it is significant in none of the six
-markets. In the United States the 20-day gap alone has $p=0.025$, and $0.053$ after allowing for three horizons. It is of similar size in both halves of that sample ($0.54$ and $0.32$),
-and the second half alone is far from significant ($p=0.35$).
+markets. The 20-day gap alone has $p=0.025$ in the United States and $0.049$ in Canada; after allowing for three horizons these become $0.053$ and $0.088$. The United States gap is positive in both halves of that sample ($0.54$ and $0.32$),
+though in the second half alone it is far from significant ($p=0.25$).
 
 The gap at 20 days is positive in all six markets, which is suggestive. The six are not independent tests, because the
 markets move together, so I put no probability on the pattern. The evidence is compatible with no effect and also with an effect of a few tenths that these samples cannot confirm.
+
+\subsection{How far could the ratio move?}\label{sec:bound}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The first-order limit of Proposition~\ref{prop:bound} and the observed gaps over the full samples. Post hoc. $\hat\rho$ is set
+against the same statistic after the signs of whole days are flipped ($999$ copies). The limits are for $|\beta_h-\beta_1|$ at 20 days and in the
+long run.}\label{tab:bound}
+\input{tables/bound}
+\end{table}
+
+How well yesterday's returns predict today's puts a limit on such an effect, at least in a first-order model.
+
+\begin{proposition}[A first-order limit]\label{prop:bound}
+Let $r_t$ be the stationary solution of $r_t=Ar_{t-1}+\varepsilon_t$, where the eigenvalues of $A$ lie inside the unit circle and $\varepsilon_t$ is white noise with positive definite covariance,
+and let $\rho$ be
+the largest canonical correlation between $r_{t-1}$ and $r_t$. Let $\sigma_b^2=\Gamma(0)_{bb}$ and
+$\sigma_u^2=\Gamma(0)_{ee}-\Gamma(0)_{eb}^2/\Gamma(0)_{bb}$. Then for every $h$
+\[
+|\beta_h-\beta_1|\le\frac{\sigma_u}{\sigma_b}\,\frac{M_h-m_h}{2\sqrt{M_hm_h}},
+\]
+where $m_h$ and $M_h$ are the smallest and largest values on $|z|=\rho$ of
+$\operatorname{Re}\bigl(1+2\sum_{0<k<h}(1-k/h)\,z^k\bigr)$. The long-run ratio $\beta_\infty=\lim\beta_h$ satisfies
+\[
+|\beta_\infty-\beta_1|\le\frac{\sigma_u}{\sigma_b}\,\frac{2\rho}{1-\rho^2},
+\]
+and some first-order model with the given $\Gamma(0)$ and $\rho$ attains this bound.
+\end{proposition}
+\begin{proof}
+Put $\Gamma=\Gamma(0)$. By von Neumann's inequality applied to $\Gamma^{-1/2}A\Gamma^{1/2}$, whose norm is $\rho<1$, the matrices
+$\Sigma_h-m_h\Gamma$ and $M_h\Gamma-\Sigma_h$ are positive semidefinite \citep[Theorem~2]{Singh2026}. In the basis
+$(u/\sigma_u,\,b/\sigma_b)$ with $u=e-\beta_1b$, $\Gamma$ is the identity, $\Sigma_h$ is a matrix
+$\bigl(\begin{smallmatrix}p&c\\c&s\end{smallmatrix}\bigr)$ and $\beta_h-\beta_1=(\sigma_u/\sigma_b)\,c/s$. Positivity gives
+$c^2\le\min\{(M_h-p)(M_h-s),(p-m_h)(s-m_h)\}\le(M_h-s)(s-m_h)$, so $c^2/s^2\le(M_h-m_h)^2/(4M_hm_h)$; here $m_h>0$,
+because $1+2\sum(1-k/h)z^k$ has nonnegative real part on the unit circle and equals one at $z=0$. As $h$ grows, $m_h$ and
+$M_h$ tend to $(1-\rho)/(1+\rho)$ and its reciprocal, which gives the second bound, Corollary~4 of \citet{Singh2026}. It is attained by a
+reversible model built as in Theorem~1(c) there.
+\end{proof}
+
+The first-order form is needed. If $r_t=Ar_{t-2}+\varepsilon_t$, yesterday's returns predict nothing, so $\rho=0$, yet $\beta_h$
+can still change with $h$.
+
+Table~\ref{tab:bound} applies the limit to the full samples. The estimates of $\rho$ were made after the test, so this is post
+hoc. Sample values tend to be biased upward, which makes the limit generous. In the United Kingdom and Germany the estimates are no
+larger than noise alone gives, and the observed 20-day gaps, $0.29$ and $0.20$, are about twice the limits, $0.14$ and $0.09$. No
+first-order model with the measured daily covariance and predictability has a true 20-day gap that large. The excesses, $0.15$ and $0.11$, are smaller than one standard
+deviation of the gap under the null, $0.16$ and $0.13$, so noise can explain them. So can a memory longer than one day, or predictability
+above these noisy estimates. In the other four markets the gaps lie inside the limit, so it does not
+help there to tell an effect from noise. The large value for Japan reflects $\hat\rho=0.41$; stale closing prices in thinly traded
+funds could produce it.
 
 \section{What an earlier version got wrong}\label{sec:earlier}
 
@@ -258,8 +311,12 @@ the earlier results, on the same data, so it is a correction and not a pre-regis
 
 \section*{Data and code}
 Code, saved results and the scripts that rebuild each table and figure are at
-\href{https://github.com/tanish88f/stock-bond-hedge-horizon}{github.com/tanish88f/stock-bond-hedge-horizon} and archived at
-\href{https://doi.org/10.6084/m9.figshare.35468983}{doi.org/10.6084/m9.figshare.35468983}. Prices come from Yahoo Finance and are not redistributed. A script downloads them.
+\href{https://github.com/tanish88f/stock-bond-hedge-horizon}{github.com/tanish88f/stock-bond-hedge-horizon} and the DOI
+\href{https://doi.org/10.6084/m9.figshare.35468983}{10.6084/m9.figshare.35468983} is reserved for an archived copy. Prices come from Yahoo Finance and are not redistributed. A script downloads them.
+The command \texttt{python reproduce.py} compares the headline numbers with the saved results, reruns the quick computations that need no
+prices and rebuilds the tables and figures; \texttt{-{}-slow} adds the size, power and coverage simulation. The folder \texttt{lean/} checks in Lean~4 with Mathlib Propositions~\ref{prop:rule} and~\ref{prop:sign}, the long-run bound of
+Proposition~\ref{prop:bound} in the basis of its proof, and the step from a two-sided bound on $\Sigma_h$ to the bound on $\beta_h-\beta_1$. Proposition~\ref{prop:frontier},
+von Neumann's inequality and the statistics are not formalized.
 
 \section*{Use of AI tools}
 The author used AI tools under their direction in conducting the research and preparing this manuscript. The author takes

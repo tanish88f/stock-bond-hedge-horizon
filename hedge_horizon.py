@@ -6,7 +6,7 @@ h-day bond return. With daily autocovariances G(l) it equals S_h[E,R] / S_h[R,R]
     S_h = G(0) + sum_{0<l<h} (1 - l/h) (G(l) + G(l)').
 
 `horizon_beta` estimates it. `block_bootstrap` attaches a standard error. `reportable` applies the rule:
-at least 10 non-overlapping h-day blocks, and a minimum detectable gap (two standard errors) of at most 0.75.
+at least 10 non-overlapping h-day blocks, and twice the standard error at most 0.75.
 """
 from __future__ import annotations
 
@@ -55,3 +55,29 @@ def reportable(n, se, horizons=HORIZONS):
     """True where a window of `n` days supports a statement about the h-day hedge ratio."""
     blocks = n / np.asarray(horizons, float)
     return (blocks >= MIN_BLOCKS) & (2 * np.asarray(se) <= MAX_GAP)
+
+
+def predictability(x):
+    """Largest canonical correlation between yesterday's and today's returns (columns of x, demeaned)."""
+    x = np.asarray(x, float) - np.mean(x, axis=0)
+    past, now = np.linalg.qr(x[:-1])[0], np.linalg.qr(x[1:])[0]
+    return float(np.linalg.norm(past.T @ now, 2))
+
+
+def horizon_limits(rho, h, grid=4001):
+    """Minimum and maximum of Re F_h(z) = 1 + 2 sum_{0<k<h} (1 - k/h) Re z^k over |z| = rho."""
+    z = rho * np.exp(1j * np.linspace(0, np.pi, grid))
+    total, power = np.ones(grid), np.ones(grid, dtype=complex)
+    for k in range(1, h):
+        power = power * z
+        total += 2 * (1 - k / h) * power.real
+    return float(total.min()), float(total.max())
+
+
+def gap_bound(rho, ratio, h=None):
+    """Largest |beta_h - beta_1| a first-order model with predictability `rho` allows; `ratio` is sigma_u/sigma_b.
+    With h=None the long-run ratio."""
+    if h is None:
+        return ratio * 2 * rho / (1 - rho**2)
+    m, big = horizon_limits(rho, h)
+    return ratio * (big - m) / (2 * np.sqrt(big * m))
